@@ -1,0 +1,2 @@
+# Standard-library-only initial PAGE XML audit and suggestion pipeline.
+# Optional future additions: Pillow, lxml, kraken, OpenCV.
