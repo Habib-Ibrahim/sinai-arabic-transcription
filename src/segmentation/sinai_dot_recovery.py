@@ -182,41 +182,55 @@ def process(row, outdir, margin, max_fraction, area_fraction, threshold_offset):
                             'components':accepted,'rejections':rejected_local,
                             'reason':'All candidate components failed localized safeguards'})
             continue
-        # All new ink must connect to the old contour. If any islands remain,
-        # reject the proposal rather than discarding or silently merging regions.
-        contours, _ = cv2.findContours(new_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        if len(contours) != 1:
+        # Raster contour extraction can contract the original polygon at sharp
+        # corners. Try the unmodified union first, then minimal outward padding.
+        # Never approve a shape that loses any source coverage or touches
+        # neighboring line exclusions. This is deliberately fail-closed.
+        best = None
+        attempts = []
+        for pad in (0, 1, 2, 3):
+            raster = new_mask if pad == 0 else cv2.dilate(
+                new_mask, np.ones((2 * pad + 1, 2 * pad + 1), np.uint8))
+            contours, _ = cv2.findContours(
+                raster, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            if len(contours) != 1:
+                attempts.append({'padding': pad, 'reason': 'disconnected_contours',
+                                 'contour_count': len(contours)})
+                continue
+            shape_try = contours[0].reshape(-1, 2)
+            if len(shape_try) < 3:
+                attempts.append({'padding': pad, 'reason': 'degenerate_contour'})
+                continue
+            mask_try = np.zeros_like(old_mask)
+            cv2.fillPoly(mask_try, [shape_try], 255)
+            added_try = (mask_try != 0) & (old_mask == 0)
+            overlap_try = int(np.count_nonzero(added_try & (exclusion != 0)))
+            removed_try = int(np.count_nonzero((old_mask != 0) & (mask_try == 0)))
+            growth_try = int(np.count_nonzero(added_try))
+            attempts.append({'padding': pad, 'reason': 'final_contour_safeguard',
+                             'exclusion_overlap_pixels': overlap_try,
+                             'removed_original_pixels': removed_try,
+                             'added_polygon_pixels': growth_try})
+            if removed_try or overlap_try or growth_try > max(30, int(.25 * np.count_nonzero(old_mask))):
+                continue
+            best = (shape_try, growth_try, pad)
+            break
+        if best is None:
             proposed_shapes.append(pts)
-            records.append({'line_id':identifier,'status':'rejected_by_safeguard',
-                            'components':accepted,'reason':'disconnected_contours'})
+            records.append({'line_id': identifier, 'status': 'rejected_by_safeguard',
+                            'components': accepted, 'rejections': rejected_local,
+                            'reason': 'no_safe_lossless_contour',
+                            'contour_attempts': attempts})
             continue
-        shape = cv2.approxPolyDP(contours[0], epsilon=1.0, closed=True).reshape(-1,2)
-        if len(shape) < 3:
-            proposed_shapes.append(pts)
-            records.append({'line_id':identifier,'status':'rejected_by_safeguard',
-                            'components':accepted,'reason':'degenerate_contour'})
-            continue
-        # Check after contour simplification too; it can introduce a few pixels.
-        final_mask = np.zeros_like(old_mask)
-        cv2.fillPoly(final_mask,[shape],255)
-        added = (final_mask != 0) & (old_mask == 0)
-        overlap = int(np.count_nonzero(added & (exclusion != 0)))
-        removed_original_pixels = int(np.count_nonzero((old_mask != 0) & (final_mask == 0)))
-        area_growth = int(np.count_nonzero(added))
-        if overlap or removed_original_pixels or area_growth > max(30, int(.25*np.count_nonzero(old_mask))):
-            proposed_shapes.append(pts)
-            records.append({'line_id':identifier,'status':'rejected_by_safeguard',
-                            'components':accepted,'reason':'final_contour_safeguard',
-                            'exclusion_overlap_pixels':overlap,'added_polygon_pixels':area_growth,
-                            'removed_original_pixels':removed_original_pixels})
-            continue
+        shape, area_growth, padding_used = best
         global_shape = shape + np.array([x0,y0])
         c = first_child(line,'Coords')
         c.set('points',' '.join(f'{int(a)},{int(b)}' for a,b in global_shape))
         proposed_shapes.append(global_shape)
         records.append({'line_id':identifier,'status':'candidate_review_required',
                         'components':accepted_local,'rejections':rejected_local,
-                        'added_polygon_pixels':area_growth,'old_points':pts.tolist(),
+                        'added_polygon_pixels':area_growth,'contour_padding_px':padding_used,
+                        'old_points':pts.tolist(),
                         'new_points':global_shape.tolist()})
     doc_id = str(row['document_id'])
     stem = Path(row['page']).stem
@@ -268,7 +282,7 @@ def main():
         except Exception as e:
             failures.append({'document_id': row.get('document_id'), 'page': row.get('page'), 'error': repr(e)})
             print('ERROR', row.get('document_id'), row.get('page'), e)
-    report = {'status': 'unreviewed_proposals', 'algorithm': 'small-component-local-extension-v2', 'pages': result, 'failures': failures}
+    report = {'status': 'unreviewed_proposals', 'algorithm': 'small-component-local-extension-v3', 'pages': result, 'failures': failures}
     (args.output / 'proposals.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(f"Processed {len(result)}/{len(rows)}; failures {len(failures)}. Report: {args.output / 'proposals.json'}")
 
