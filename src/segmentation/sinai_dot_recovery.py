@@ -4,7 +4,7 @@
 Creates *candidate* PAGE XML, reports, and before/after image overlays.
 Never modifies input sources, transcriptions, line IDs, or baselines.
 Only accepts small, disconnected near-boundary ink components into a proposed
-convex-hull polygon, rejecting candidates that touch another line's exclusion mask.
+localized contour extension, rejecting candidates that touch another line's exclusion mask.
 All output is unreviewed. Requires Pillow, numpy and opencv-python.
 """
 import argparse
@@ -135,23 +135,89 @@ def process(row, outdir, margin, max_fraction, area_fraction, threshold_offset):
         if not accepted:
             proposed_shapes.append(pts)
             continue
-        candidate_points = np.concatenate([pts] + accepted_pixels)
-        hull = cv2.convexHull(candidate_points.reshape(-1, 1, 2)).reshape(-1, 2)
-        old_mask = np.zeros(crop.shape, np.uint8)
-        new_mask = np.zeros(crop.shape, np.uint8)
-        cv2.fillPoly(old_mask, [local_pts], 255)
-        cv2.fillPoly(new_mask, [hull - [x0, y0]], 255)
-        added = (new_mask != 0) & (old_mask == 0)
-        # Hull is only a proposed conservative envelope. Reject if its area
-        # expands excessively or reaches any neighboring polygon.
-        if np.any(added & (exclusion != 0)) or np.count_nonzero(added) > max(30, 0.25*np.count_nonzero(old_mask)):
+        # Local connected-mask extension: preserve the original polygon interior.
+        # Attach each candidate through the shortest short bridge to the old mask,
+        # rather than rebuilding the whole line as a convex hull.
+        old_mask = original.copy()
+        new_mask = original.copy()
+        accepted_local = []
+        rejected_local = []
+        for candidate, coords in zip(accepted, accepted_pixels):
+            component_mask = np.zeros(crop.shape, np.uint8)
+            coords_local = coords - np.array([x0, y0])
+            component_mask[coords_local[:, 1], coords_local[:, 0]] = 255
+            # Locate nearest current polygon pixel to candidate using distance transform.
+            dist = cv2.distanceTransform(255-new_mask, cv2.DIST_L2, 3)
+            ys, xs = np.where(component_mask > 0)
+            closest = int(np.argmin(dist[ys, xs]))
+            px, py = int(xs[closest]), int(ys[closest])
+            # Find nearest interior pixel via a small local search, not a global hull.
+            radius = max(3, reach+3)
+            ya, yb = max(0, py-radius), min(new_mask.shape[0], py+radius+1)
+            xa, xb = max(0, px-radius), min(new_mask.shape[1], px+radius+1)
+            oy, ox = np.where(new_mask[ya:yb,xa:xb] > 0)
+            if len(oy)==0:
+                rejected_local.append({**candidate, "reason":"no_nearby_polygon"})
+                continue
+            ox, oy = ox+xa, oy+ya
+            closest_old = int(np.argmin((ox-px)**2+(oy-py)**2))
+            qx, qy = int(ox[closest_old]), int(oy[closest_old])
+            trial = new_mask.copy()
+            # A one-pixel bridge gives a connected polygon and minimizes added background.
+            cv2.line(trial, (px,py), (qx,qy), 255, thickness=2)
+            trial[component_mask != 0] = 255
+            added_trial = (trial > 0) & (old_mask == 0)
+            overlap = int(np.count_nonzero(added_trial & (exclusion != 0)))
+            if overlap:
+                rejected_local.append({**candidate, "reason":"neighbor_exclusion_overlap", "overlap_pixels":overlap})
+                continue
+            if np.count_nonzero(added_trial) > max(30, int(.25*np.count_nonzero(old_mask))):
+                rejected_local.append({**candidate, "reason":"area_budget_exceeded"})
+                continue
+            new_mask = trial
+            accepted_local.append(candidate)
+        if not accepted_local:
             proposed_shapes.append(pts)
-            records.append({'line_id': identifier, 'status': 'rejected_by_safeguard', 'components': accepted, 'reason': 'Hull overlaps exclusion region or adds >25% polygon area'})
+            records.append({'line_id':identifier,'status':'rejected_by_safeguard',
+                            'components':accepted,'rejections':rejected_local,
+                            'reason':'All candidate components failed localized safeguards'})
             continue
-        c = first_child(line, 'Coords')
-        c.set('points', ' '.join(f'{a},{b}' for a, b in hull))
-        proposed_shapes.append(hull)
-        records.append({'line_id': identifier, 'status': 'candidate_review_required', 'components': accepted, 'added_polygon_pixels': int(np.count_nonzero(added)), 'old_points': pts.tolist(), 'new_points': hull.tolist()})
+        # All new ink must connect to the old contour. If any islands remain,
+        # reject the proposal rather than discarding or silently merging regions.
+        contours, _ = cv2.findContours(new_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        if len(contours) != 1:
+            proposed_shapes.append(pts)
+            records.append({'line_id':identifier,'status':'rejected_by_safeguard',
+                            'components':accepted,'reason':'disconnected_contours'})
+            continue
+        shape = cv2.approxPolyDP(contours[0], epsilon=1.0, closed=True).reshape(-1,2)
+        if len(shape) < 3:
+            proposed_shapes.append(pts)
+            records.append({'line_id':identifier,'status':'rejected_by_safeguard',
+                            'components':accepted,'reason':'degenerate_contour'})
+            continue
+        # Check after contour simplification too; it can introduce a few pixels.
+        final_mask = np.zeros_like(old_mask)
+        cv2.fillPoly(final_mask,[shape],255)
+        added = (final_mask != 0) & (old_mask == 0)
+        overlap = int(np.count_nonzero(added & (exclusion != 0)))
+        removed_original_pixels = int(np.count_nonzero((old_mask != 0) & (final_mask == 0)))
+        area_growth = int(np.count_nonzero(added))
+        if overlap or removed_original_pixels or area_growth > max(30, int(.25*np.count_nonzero(old_mask))):
+            proposed_shapes.append(pts)
+            records.append({'line_id':identifier,'status':'rejected_by_safeguard',
+                            'components':accepted,'reason':'final_contour_safeguard',
+                            'exclusion_overlap_pixels':overlap,'added_polygon_pixels':area_growth,
+                            'removed_original_pixels':removed_original_pixels})
+            continue
+        global_shape = shape + np.array([x0,y0])
+        c = first_child(line,'Coords')
+        c.set('points',' '.join(f'{int(a)},{int(b)}' for a,b in global_shape))
+        proposed_shapes.append(global_shape)
+        records.append({'line_id':identifier,'status':'candidate_review_required',
+                        'components':accepted_local,'rejections':rejected_local,
+                        'added_polygon_pixels':area_growth,'old_points':pts.tolist(),
+                        'new_points':global_shape.tolist()})
     doc_id = str(row['document_id'])
     stem = Path(row['page']).stem
     ident = f'doc{doc_id}_{stem}'
@@ -202,7 +268,7 @@ def main():
         except Exception as e:
             failures.append({'document_id': row.get('document_id'), 'page': row.get('page'), 'error': repr(e)})
             print('ERROR', row.get('document_id'), row.get('page'), e)
-    report = {'status': 'unreviewed_proposals', 'algorithm': 'small-component-outside-polygon-v1', 'pages': result, 'failures': failures}
+    report = {'status': 'unreviewed_proposals', 'algorithm': 'small-component-local-extension-v2', 'pages': result, 'failures': failures}
     (args.output / 'proposals.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(f"Processed {len(result)}/{len(rows)}; failures {len(failures)}. Report: {args.output / 'proposals.json'}")
 
