@@ -8,9 +8,9 @@ Pipeline for manuscript PAGE XML extraction, image pairing, original segmentatio
 - `scripts/extract_escriptorium_first_pages.sh`: inspect locally exported PAGE XML ZIPs and extract apparent first pages (natural filename order, **not** Django document order).
 - `scripts/resolve_sinai_first_pages.py`: deduplicate by document/page, use only supported image evidence, preserve export history.
 - `scripts/render_sinai_overlays.py`: render red original PAGE XML contours on source images and HTML index.
-- `src/segmentation/sinai_dot_recovery.py`: experimental image-aware ink-component / polygon correction **v2**, using localized component-to-polygon bridges rather than convex hulls. Keeps original polygon coverage and checks neighboring line exclusions. **Do not import proposed XML into eScriptorium until visually reviewed.**
+- `src/segmentation/sinai_dot_recovery.py`: experimental image-aware polygon correction **v3**. It tests lossless raster-to-polygon reconstruction with minimal outward padding, while retaining strict other-line overlap, original-area coverage, and area-growth safeguards. Do not import proposals before visual review.ng localized component-to-polygon bridges rather than convex hulls. Keeps original polygon coverage and checks neighboring line exclusions. **Do not import proposed XML into eScriptorium until visually reviewed.**
 
-Localized contour-extension v2 is now version-controlled. Synthetic-page execution succeeded; regression tests are in `tests/test_dot_recovery.py` and should be run locally. Real manuscript results remain unverified.
+Localized extension v3 is in the version-controlled module. It addresses the pilot v2 finding that all 40 candidate lines failed final contour validation due to lost original mask pixels. Actual acceptance and recognition improvement have not yet been tested.n-controlled. Synthetic-page execution succeeded; regression tests are in `tests/test_dot_recovery.py` and should be run locally. Real manuscript results remain unverified.
 
 ## Setup
 ```bash
@@ -30,13 +30,13 @@ python scripts/render_sinai_overlays.py \
   data/verified_first_pages/selected_manifest.csv data/segmentation_overlays
 ```
 
-## Conservative pilot (v2; **diagnostic only**)
+## Conservative pilot (v3; **diagnostic only**)
 ```bash
 python src/segmentation/sinai_dot_recovery.py \
   data/verified_first_pages/selected_manifest.csv \
-  data/dot_recovery_pilot --documents 44 42 35
+  data/dot_recovery_pilot_v3 --documents 44 42 35
 ```
-Document 44 = Sinai 291, document 42 = Sinai 289, document 35 = Sinai 282. Pilot v1 processed three pages without runtime failures, but rejected 10, 15 and 13 line candidates respectively, and proposed 0, 1 and 1 lines. These figures are v1 only. Rerun v2 on the same pages.
+Document 44 = Sinai 291, document 42 = Sinai 289, document 35 = Sinai 282. Pilot v1 processed three pages without runtime failures, but rejected 10, 15 and 13 line candidates respectively, and proposed 0, 1 and 1 lines. These figures are v1 only. Rerun v3 on the same pages, using a separate output directory.
 
 ## Required next steps
 1. Validate XML/image identity and actual first-page ordering against the local Django document records.
@@ -52,3 +52,6 @@ Retain original PAGE XML, image identifiers, source ZIP, export history, correct
 ```bash
 PYTHONPATH=. python -m unittest discover -s tests -v
 ```
+
+### V3 diagnostics
+The pilot v2 returned 0/40 proposed lines because `final_contour_safeguard` consistently detected original-area loss. V3 attempts raster contours with 0–3 pixels outward padding, and accepts a proposal only when it preserves the original polygon mask exactly, does not overlap another line's exclusion region, and remains within the existing area-growth budget. Rejections record `contour_attempts` with the separate metrics. **Extra padding is not automatic acceptance.**
