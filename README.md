@@ -58,3 +58,6 @@ The pilot v2 returned 0/40 proposed lines because `final_contour_safeguard` cons
 
 ### Real-data pilot v3 result (reported 2026-10-24)
 On Sinai documents 35 (282), 42 (289), and 44 (291), v3 returned **14/14, 16/16, and 10/10** candidate lines respectively, with **zero rejected lines**. V1 returned 1/14, 1/16, 0/10; v2 returned 0/14, 0/16, 0/10. This is a change in proposal acceptance, **not evidence of improved or safe segmentation**. Before using these XML files, inspect area growth, contour padding, excluded neighbor ink, visual geometry, and downstream fixed-AGAPET recognition changes. The full real-data files and proposal report remain local.
+
+### Ink-coverage audit (v3 proposals)
+Run `python scripts/audit_dot_recovery.py data/dot_recovery_pilot_v3/proposals.json` after the pilot. This writes `ink_coverage_audit.csv` with added polygon pixels, Otsu-thresholded dark pixels, lost original pixels and component counts for each proposed line. Dark-pixel ratios are diagnostics **not** proof of dot ownership or safe geometry. On the three-page pilot, v3 proposed changes to 40 lines, with 5,608 total added polygon pixels (docs 35: 2,095; 42: 2,487; 44: 1,026), zero contour padding. Visual checking and same-model AGAPET recognition remain required.
