@@ -10,8 +10,8 @@ import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-def local(e):
-    return e.tag.rsplit("}",1)[-1]
+def local(tag):
+    return tag.rsplit("}",1)[-1]
 
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
