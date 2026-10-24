@@ -61,3 +61,25 @@ On Sinai documents 35 (282), 42 (289), and 44 (291), v3 returned **14/14, 16/16,
 
 ### Ink-coverage audit (v3 proposals)
 Run `python scripts/audit_dot_recovery.py data/dot_recovery_pilot_v3/proposals.json` after the pilot. This writes `ink_coverage_audit.csv` with added polygon pixels, Otsu-thresholded dark pixels, lost original pixels and component counts for each proposed line. Dark-pixel ratios are diagnostics **not** proof of dot ownership or safe geometry. On the three-page pilot, v3 proposed changes to 40 lines, with 5,608 total added polygon pixels (docs 35: 2,095; 42: 2,487; 44: 1,026), zero contour padding. Visual checking and same-model AGAPET recognition remain required.
+
+## Offline line-review workflow (experimental)
+
+Generate an HTML gallery for all proposed lines, with enlarged original/candidate regions and red highlights of newly included polygon pixels:
+
+```bash
+python scripts/build_line_review.py data/dot_recovery_pilot_v3/proposals.json data/dot_recovery_pilot_v3/line_review.html
+xdg-open data/dot_recovery_pilot_v3/line_review.html
+```
+
+The browser viewer embeds crops, permits accept/reject and a reason for every line, and downloads `sinai_review_decisions.json`. Selections are NOT autosaved: download the decision file before closing/reloading the browser. Do not accept merely because the expanded area looks dark; verify line ownership.
+
+After reviewing, export ONLY manually accepted polygons (reason `correct_recovery`) to a new output directory:
+
+```bash
+python scripts/export_reviewed_pagexml.py \
+  data/dot_recovery_pilot_v3/proposals.json \
+  ~/Downloads/sinai_review_decisions.json \
+  data/reviewed_pilot_v3
+```
+
+The exporter validates original XML hashes, checks line IDs, and copies original XML with only explicitly accepted polygon coordinates replaced. It never overwrites source XML or an existing reviewed XML output. If no lines were accepted, output XML is identical in geometry to the original. It does not apply transcription correction. These scripts require local execution and validation before being treated as production ready. Dot ownership still requires scholarly review; no reliable automatic dot-ownership classifier has been established.
