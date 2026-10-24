@@ -83,3 +83,14 @@ python scripts/export_reviewed_pagexml.py \
 ```
 
 The exporter validates original XML hashes, checks line IDs, and copies original XML with only explicitly accepted polygon coordinates replaced. It never overwrites source XML or an existing reviewed XML output. If no lines were accepted, output XML is identical in geometry to the original. It does not apply transcription correction. These scripts require local execution and validation before being treated as production ready. Dot ownership still requires scholarly review; no reliable automatic dot-ownership classifier has been established.
+
+### Diagnose omitted dots before adjusting the correction radius
+For the example Sinai 289, fol. 172r, line `eSc_line_56f1bd98`, run:
+
+```bash
+python scripts/diagnose_line_dots.py \\
+  data/verified_first_pages/selected_manifest.csv 42 eSc_line_56f1bd98 \\
+  data/dot_diagnostics --reach 32
+```
+
+Inspect the generated numbered PNG and JSON. The diagnostic identifies dark connected components near the original polygon and reports size, how much is outside, distance, horizontal position and neighbor exclusion. This is **diagnostics only**: it does not modify PAGE XML or assert dot ownership. Some dots can be connected to larger strokes and are therefore not separate components. Do not increase the main algorithm's allowed radius until missing candidates are reviewed against adjacent lines and manuscript-specific dotting.
