@@ -55,3 +55,6 @@ PYTHONPATH=. python -m unittest discover -s tests -v
 
 ### V3 diagnostics
 The pilot v2 returned 0/40 proposed lines because `final_contour_safeguard` consistently detected original-area loss. V3 attempts raster contours with 0–3 pixels outward padding, and accepts a proposal only when it preserves the original polygon mask exactly, does not overlap another line's exclusion region, and remains within the existing area-growth budget. Rejections record `contour_attempts` with the separate metrics. **Extra padding is not automatic acceptance.**
+
+### Real-data pilot v3 result (reported 2026-10-24)
+On Sinai documents 35 (282), 42 (289), and 44 (291), v3 returned **14/14, 16/16, and 10/10** candidate lines respectively, with **zero rejected lines**. V1 returned 1/14, 1/16, 0/10; v2 returned 0/14, 0/16, 0/10. This is a change in proposal acceptance, **not evidence of improved or safe segmentation**. Before using these XML files, inspect area growth, contour padding, excluded neighbor ink, visual geometry, and downstream fixed-AGAPET recognition changes. The full real-data files and proposal report remain local.
