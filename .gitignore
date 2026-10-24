@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/raw/
+data/work/
+data/output/
+*.mlmodel
+*.pt
+*.pth
+*.zip
+.DS_Store
