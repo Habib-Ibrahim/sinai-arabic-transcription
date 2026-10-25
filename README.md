@@ -94,3 +94,32 @@ python scripts/diagnose_line_dots.py \\
 ```
 
 Inspect the generated numbered PNG and JSON. The diagnostic identifies dark connected components near the original polygon and reports size, how much is outside, distance, horizontal position and neighbor exclusion. This is **diagnostics only**: it does not modify PAGE XML or assert dot ownership. Some dots can be connected to larger strokes and are therefore not separate components. Do not increase the main algorithm's allowed radius until missing candidates are reviewed against adjacent lines and manuscript-specific dotting.
+
+## Collection-scale paired evaluation: 30 pages per manuscript
+
+For every Sinai manuscript, sample approximately 30 pages with **both** the original eScriptorium PAGE XML segmentation and a **manually verified/corrected** PAGE XML counterpart. These must describe the *same page image and resolution*. A v3 machine-generated proposal is **not ground truth**.
+
+Choose pages across the manuscript (beginning, middle, end), covering changes in writing density, damage, marginalia, tables/headings and different layouts; use a fixed seed for reproducibility. If a document has fewer than 30 usable pages, retain all and record the total. Keep a held-out subset of manuscripts/scribes for subsequent evaluation rather than optimizing on every pair.
+
+Preferred local directory layout:
+
+```text
+data/paired_30/
+  raw/sinai_291/78v.xml
+  corrected/sinai_291/78v.xml
+  images/sinai_291/78v.jpg
+  manifest.csv
+```
+
+The manifest should record manuscript shelfmark, eScriptorium document ID, page ID/order, image filename/hash, raw XML hash, corrected XML hash, copyist/date where known, correction source, reviewer, and sampling stratum. Store original exports untouched.
+
+Compare geometry without overwriting source files:
+
+```bash
+python scripts/compare_pagexml_pairs.py \
+  data/paired_30/raw data/paired_30/corrected data/paired_30/comparison
+```
+
+Outputs: `line_comparisons.csv`, `issues.json`, `summary.json`. Comparison reports original/corrected area, added/removed pixels, IoU and bounding boxes for *stable matched line IDs*. It **does not** yet detect specific error classes or automatically align split/merged/renamed lines. These need a follow-up image-aware matcher and explicit labels, especially for marginalia, cut letters, displaced dots, missed lines, and fragmented polygons.
+
+Do not train or calibrate segmentation repair on test manuscripts, and do not assume every change made by a reviewer is correct without quality control.
