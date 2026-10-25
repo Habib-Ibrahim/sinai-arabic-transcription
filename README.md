@@ -126,3 +126,6 @@ Do not train or calibrate segmentation repair on test manuscripts, and do not as
 
 ### CRITICAL: historical export backup is not a project snapshot
 The `scripts/backup_existing_sinai_exports.sh` script only copies previously exported ZIP files matching a filename pattern. A local run found 78 ZIPs and 1,694 PAGE XML entries, whereas the active eScriptorium project `sinai-all-manuscripts-htr` is expected to contain approximately 250,000 pages. **Do not use this script as a current-state project backup.** A true backup must target the project by Django ID, use its native export paths, and preserve originals and a database snapshot. Verify total document and page counts before any export. Do not run a full 250k-page Django job until the export implementation and disk capacity are checked.
+
+### Verified active eScriptorium scope (2026-10-25)
+The Django application database (queried with the environment of the running server) reports Project **ID 6**, `Sinai All Manuscripts HTR`, **594 documents, 247,257 DocumentPart pages**. Other projects must not be included: ID 5 Anthony's Gospel (2,202 pages), ID 2 Sinai (119 pages), ID 4 Segmentation (32 pages). Never equate historical ZIP export counts with Project 6's current PAGE XML. Export using native `apps/imports/export.py` `PageXMLExporter` and verify all pages before declaring the backup complete.
