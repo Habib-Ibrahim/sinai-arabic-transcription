@@ -28,20 +28,20 @@ def main():
     for doc in Document.objects.filter(project_id=6).order_by('pk').iterator(chunk_size=50):
         r=byid.get(doc.pk)
         if r is None:raise SystemExit(f'Missing doc {doc.pk}')
-        parts=list(Part.objects.filter(document_id=doc.pk).order_by('pk').values('id','name','filename','order'))
+        parts=list(Part.objects.filter(document_id=doc.pk).order_by('pk').only('id','name','order','image','original_filename'))
         if len(parts)!=r['page_count']:raise SystemExit(f'Page count mismatch for {doc.pk}')
         archive=a.backup_dir/r['archive']
         if not archive.is_file():raise SystemExit(f'Missing archive {archive}')
         with zipfile.ZipFile(archive) as z:
             xml={name for name in z.namelist() if name.lower().endswith('.xml') and Path(name).name.lower()!='mets.xml'}
-        names=[Path(part['filename']).stem+'.xml' for part in parts]
+        names=[Path(part.filename).stem+'.xml' for part in parts]
         if len(names)!=len(set(names)) or set(names)!=xml:
             raise SystemExit(f'Filename mismatch / duplicate in document {doc.pk}: DB vs native export')
         doc_rows.append({'project_id':6,'document_id':doc.pk,'shelfmark':doc.name,'page_count':len(parts),'archive':r['archive'],'sha256':r['sha256']})
         for part,xname in zip(parts,names):
-            page_rows.append({'document_id':doc.pk,'shelfmark':doc.name,'part_id':part['id'],
-                'part_name':part['name'],'part_order':part['order'],
-                'image_filename':part['filename'],'xml_member':xname,'archive':r['archive']})
+            page_rows.append({'document_id':doc.pk,'shelfmark':doc.name,'part_id':part.pk,
+                'part_name':part.name,'part_order':part.order,
+                'image_filename':part.filename,'xml_member':xname,'archive':r['archive']})
     if len(doc_rows)!=594 or len(page_rows)!=247257:raise SystemExit('Final count mismatch')
     for name,rows in [('document_metadata.csv',doc_rows),('page_metadata.csv',page_rows)]:
         path=a.backup_dir/name
