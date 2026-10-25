@@ -129,3 +129,29 @@ The `scripts/backup_existing_sinai_exports.sh` script only copies previously exp
 
 ### Verified active eScriptorium scope (2026-10-25)
 The Django application database (queried with the environment of the running server) reports Project **ID 6**, `Sinai All Manuscripts HTR`, **594 documents, 247,257 DocumentPart pages**. Other projects must not be included: ID 5 Anthony's Gospel (2,202 pages), ID 2 Sinai (119 pages), ID 4 Segmentation (32 pages). Never equate historical ZIP export counts with Project 6's current PAGE XML. Export using native `apps/imports/export.py` `PageXMLExporter` and verify all pages before declaring the backup complete.
+
+### Experimental validation-informed correction calibration
+
+Run `scripts/calibrate_validation_geometry.py` on the matched validation
+PAGE XML and Project 6 archive. It learns the distribution of **relative
+bounding-box offsets** between raw and validation line pairs, using a
+deterministic **manuscript-level holdout**. It **does not rewrite PAGE XML**
+and does not claim the validation polygons are error-free. Exclude low-IoU
+candidate pairs (likely split/merged lines) and very large offsets.
+
+```bash
+~/escriptorium-local/runtime/escriptorium-venv/bin/python \
+  scripts/calibrate_validation_geometry.py \
+  "/mnt/c/Users/Benutzer FB06/Downloads/Validation data (2).zip" \
+  ~/sinai-htr-backups/project6-raw \
+  data/validation_vs_raw_v2/identity_matches.csv \
+  data/validation_polygon_comparison/line_pairs.csv \
+  data/validation_geometry_calibration
+```
+
+Inspect `calibration.json` and `line_offsets.csv` before developing
+image-constrained polygon proposals. Uniformly shifting/extending every bbox
+would be unsafe: local ink evidence, neighbor exclusions, exact preservation
+of existing polygons, and review gates remain mandatory. The current
+`sinai_dot_recovery.py` stays the existing experimental proposal generator;
+this calibration is a separate stage, not a production correction model.
