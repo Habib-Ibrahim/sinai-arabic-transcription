@@ -87,7 +87,7 @@ def main():
         if archive.exists():
             raise SystemExit(f"Archive {archive} exists but is not verified; refusing overwrite")
         if a.limit and done>=a.limit:break
-        region_types=list(doc.block_types.values_list("name",flat=True))
+        region_types=list(doc.block_types.values_list("pk",flat=True))
         region_types.append("Orphan")
         messages=[]
         # Avoid silent skip behavior in XMLTemplateExporter.render.
