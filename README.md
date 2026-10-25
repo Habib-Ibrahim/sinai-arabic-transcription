@@ -123,3 +123,6 @@ python scripts/compare_pagexml_pairs.py \
 Outputs: `line_comparisons.csv`, `issues.json`, `summary.json`. Comparison reports original/corrected area, added/removed pixels, IoU and bounding boxes for *stable matched line IDs*. It **does not** yet detect specific error classes or automatically align split/merged/renamed lines. These need a follow-up image-aware matcher and explicit labels, especially for marginalia, cut letters, displaced dots, missed lines, and fragmented polygons.
 
 Do not train or calibrate segmentation repair on test manuscripts, and do not assume every change made by a reviewer is correct without quality control.
+
+### CRITICAL: historical export backup is not a project snapshot
+The `scripts/backup_existing_sinai_exports.sh` script only copies previously exported ZIP files matching a filename pattern. A local run found 78 ZIPs and 1,694 PAGE XML entries, whereas the active eScriptorium project `sinai-all-manuscripts-htr` is expected to contain approximately 250,000 pages. **Do not use this script as a current-state project backup.** A true backup must target the project by Django ID, use its native export paths, and preserve originals and a database snapshot. Verify total document and page counts before any export. Do not run a full 250k-page Django job until the export implementation and disk capacity are checked.
