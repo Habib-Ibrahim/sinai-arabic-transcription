@@ -2,7 +2,7 @@
 """Resumable, read-only Kraken mask candidate generation from Project 6 PAGE XML ZIPs.
 
 No eScriptorium DB access or mutation. Original XML never overwritten.
-Writes one candidate ZIP per source document, with only mask Coords changed,
+Writes candidate PAGE XML under per-document folders, with only mask Coords changed,
 and a JSONL manifest of successes/failures. --limit-pages 1000 for pilot.
 Requires matching full-resolution image files: --images-root directory indexed
 by source page filename. Ambiguous or missing images are SKIPPED (fail closed).
@@ -38,17 +38,23 @@ def digestfile(path):
     with open(path,'rb') as f:
         for b in iter(lambda:f.read(1048576),b''):h.update(b)
     return h.hexdigest()
-def find_image(member,index,shape):
-    # Only exact stem and exact dimensions; reject ambiguous same-named files.
+def find_image(member,images_root,archive,shape):
+    # Authoritative relation: document_N.zip -> media/documents/N/<folio>.
+    # Never substitute a similarly named folio in another manuscript.
+    doc_id=archive.stem.removeprefix('document_')
+    if not doc_id.isdigit():return None,0
+    folder=images_root/'documents'/doc_id
+    if not folder.is_dir():return None,0
     stem=Path(member).stem.casefold()
-    candidates=index.get(stem,[])
-    good=[]
-    for p in candidates:
-        try:
-            with Image.open(p) as im:
-                if im.size==shape:good.append(p)
-        except (OSError,ValueError):continue
-    return good[0] if len(good)==1 else None,len(good)
+    matches=[]
+    for path in folder.iterdir():
+        if (path.is_file() and path.stem.casefold()==stem and
+            path.suffix.lower() in ('.jpg','.jpeg','.png','.tif','.tiff','.webp')):
+            try:
+                with Image.open(path) as im:
+                    if im.size==shape:matches.append(path)
+            except (OSError,ValueError):pass
+    return (matches[0] if len(matches)==1 else None),len(matches)
 def compute(root,im,offset='baseline'):
     arr=lines_and_regions(root)
     if not arr:return 0,0
@@ -90,10 +96,6 @@ def main():
     if a.output_dir.resolve()==a.backup_dir.resolve() or a.output_dir.resolve()==a.images_root.resolve():
         p.error('Output directory must not be the source')
     a.output_dir.mkdir(parents=True,exist_ok=True)
-    image_index={}
-    for path in a.images_root.rglob('*'):
-        if path.is_file() and path.suffix.lower() in ('.png','.jpg','.jpeg','.tif','.tiff','.webp'):
-            image_index.setdefault(path.stem.casefold(),[]).append(path)
     archives=sorted(a.backup_dir.glob('document_*.zip'))
     if a.document_ids:
         wanted={f'document_{n}.zip' for n in a.document_ids}
@@ -126,7 +128,7 @@ def main():
                         root=ET.fromstring(xml)
                         page=next(x for x in root.iter() if local(x.tag)=='Page')
                         dims=int(page.get('imageWidth')),int(page.get('imageHeight'))
-                        image,n=find_image(member,image_index,dims)
+                        image,n=find_image(member,a.images_root,archive,dims)
                         if image is None:raise ValueError(f'Image resolution/name match count={n}')
                         if a.dry_run:
                             record.update(status='image_match_verified',image=str(image),input_xml_sha256=hashbytes(xml))
@@ -137,9 +139,11 @@ def main():
                         calc,failed=compute(root,im,a.line_offset)
                         if calc==0:raise ValueError('No successful mask recalculations')
                         target=a.output_dir/'candidates'/archive.stem
-                        target.mkdir(parents=True,exist_ok=True)
-                        name=Path(member).stem+'.xml'
-                        destination=target/name
+                        safe_member=Path(member)
+                        if safe_member.is_absolute() or '..' in safe_member.parts:
+                            raise ValueError('Unsafe PAGE XML archive member path')
+                        destination=target/safe_member
+                        destination.parent.mkdir(parents=True,exist_ok=True)
                         if destination.exists():raise FileExistsError(f'Candidate output already exists {destination}')
                         payload=ET.tostring(root,encoding='utf-8',xml_declaration=True)
                         with tempfile.NamedTemporaryFile(dir=target,suffix='.tmp',delete=False) as tmp:
@@ -155,5 +159,5 @@ def main():
                     log.write(json.dumps(record,ensure_ascii=False)+'\n');log.flush()
             print(f'{archive.name}: visited {handled} new pages; candidates {success}, skipped {skipped}',flush=True)
     print(json.dumps(dict(new_pages=handled,candidates=success,skipped=skipped,
-                          manifest=str(manifest),images_indexed=sum(map(len,image_index.values()))),indent=2))
+                          manifest=str(manifest),image_lookup='document_id_scoped'),indent=2))
 if __name__=='__main__':main()
