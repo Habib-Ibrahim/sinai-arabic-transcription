@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Experimental, read-only top-edge hybrid masks for three PAGE XML cases.
+"""Experimental v2, read-only top-edge hybrid masks for three PAGE XML cases.
 
 Produces ORIGINAL / KRAKEN / HYBRID triptychs. Trims upward candidate
 excursions only where a horizontal column has no supported foreground ink.
@@ -32,70 +32,104 @@ def lines(blob):
 def line_mask(poly,shape):
     mask=np.zeros(shape,np.uint8);cv2.fillPoly(mask,[poly],255);return mask
 
+def smooth_upper(values, radius=11):
+    """Median regularization followed by a short triangular low-pass filter."""
+    from numpy.lib.stride_tricks import sliding_window_view
+    a=np.pad(np.asarray(values,dtype=np.float64),(radius,radius),mode='edge')
+    med=np.median(sliding_window_view(a,2*radius+1),axis=1)
+    kernel=np.arange(1,8,dtype=np.float64)
+    kernel=np.r_[kernel,kernel[-2::-1]]
+    kernel/=kernel.sum()
+    return np.convolve(np.pad(med,(6,6),mode='edge'),kernel,mode='valid')
+
 def propose(image,old,new,baseline,other):
+    """Trim only unsupported upward space; never change the candidate bottom."""
     H,W=image.shape[:2]
     original=line_mask(old,(H,W))
     proposed=line_mask(new,(H,W))
-    # Only pixels newly acquired above the pre-existing mask can be trimmed.
     gray=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
-    # Adaptive threshold responds to aged parchment. Avoid confusing black
-    # exterior with ink using a light-paper gate, computed locally per column.
-    hsv=cv2.cvtColor(image,cv2.COLOR_BGR2HSV)
-    bright=gray>55
-    ink=cv2.adaptiveThreshold(gray,255,cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-                              cv2.THRESH_BINARY_INV,31,12)>0
-    ink&=bright
-    # Subtract known neighboring line polygons from candidate ink support.
+    ink=(cv2.adaptiveThreshold(gray,255,cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+                             cv2.THRESH_BINARY_INV,31,12)>0)&(gray>55)
     occupied=np.zeros((H,W),np.uint8)
     for poly in other:cv2.fillPoly(occupied,[poly],255)
     ink[occupied>0]=False
-    xs=np.where(proposed.any(axis=0))[0]
+    xs=np.flatnonzero(proposed.any(axis=0))
     if len(xs)<20:return new,{'status':'unchanged','reason':'candidate too short'}
-    orig_top=np.full(W,H,dtype=np.int32)
-    for x in np.where(original.any(axis=0))[0]:
-        orig_top[x]=np.flatnonzero(original[:,x])[0]
-    # Locate the candidate's most plausible ink top locally, and restrict
-    # only dramatic upward expansion relative to its original upper edge.
-    new_top=np.full(W,H,dtype=np.int32)
-    new_bottom=np.zeros(W,dtype=np.int32)
+    xstart,xstop=int(xs[0]),int(xs[-1])
+    orig_top=np.full(W,H,dtype=int)
+    cand_top=np.full(W,H,dtype=int)
+    cand_bottom=np.zeros(W,dtype=int)
     for x in xs:
-        ys=np.flatnonzero(proposed[:,x]);new_top[x]=ys[0];new_bottom[x]=ys[-1]
-    original_present=orig_top<H
-    widths=np.where(original_present)[0]
-    typical_orig=int(np.median(orig_top[widths])) if len(widths) else H
-    # A 31px horizontal support neighborhood protects ascenders/diacritics.
-    supported=np.zeros(W,dtype=np.int32)
+        y=np.flatnonzero(proposed[:,x])
+        cand_top[x],cand_bottom[x]=int(y[0]),int(y[-1])
+        old_y=np.flatnonzero(original[:,x])
+        if len(old_y):orig_top[x]=int(old_y[0])
+    typical=int(np.median(orig_top[orig_top<H])) if np.any(orig_top<H) else H
+    # Baseline gives an independent upper-height ceiling for top-edge lines.
+    # Calculate only when the baseline is a plausible horizontal one.
+    baseline_ref=None
+    if len(baseline)>=2 and np.ptp(baseline[:,0])>=80:
+        bx=np.asarray(baseline[:,0],float)
+        by=np.asarray(baseline[:,1],float)
+        order=np.argsort(bx)
+        bx,by=bx[order],by[order]
+        unique=np.r_[True,np.diff(bx)>0]
+        if unique.sum()>1:
+            baseline_ref=np.interp(xs,bx[unique],by[unique])
+    heights=(cand_bottom[xs]-cand_top[xs]).astype(float)
+    if baseline_ref is not None:
+        heights=np.maximum(1,baseline_ref-cand_top[xs])
+    line_height=float(np.median(heights))
+    # Avoid a single huge Kraken expansion dictating this budget. The proposed
+    # ceiling remains permissive enough for ascenders and diacritics.
+    original_height=np.median([
+        max(1,int(cand_bottom[x]-orig_top[x])) for x in xs if orig_top[x]<H
+    ]) if np.any(orig_top[xs]<H) else line_height
+    budget=max(26.,min(line_height*0.78,max(35.,original_height*2.1)))
+    raw_top=cand_top[xs].astype(float).copy()
+    intended=raw_top.copy()
+    for i,x in enumerate(xs):
+        top=int(cand_top[x]); bottom=int(cand_bottom[x])
+        if bottom<=top:continue
+        ref=int(orig_top[x]) if orig_top[x]<H else typical
+        if ref-top<14:continue
+        # Use baseline, not parchment edge, to avoid preserving huge blank sky.
+        allowed=top
+        if baseline_ref is not None:
+            allowed=max(top,int(round(baseline_ref[i]-budget)))
+        hi=min(H,max(top+1,min(bottom+1,ref+10)))
+        a=max(0,x-12);b=min(W,x+13)
+        support=ink[top:hi,a:b]
+        hit=np.sum(support,axis=1)
+        valid=np.flatnonzero(np.convolve(hit,np.ones(7),mode='same')>=4)
+        ink_y=top+int(valid[0]) if len(valid) else ref
+        # No trimming below old top, and no trimming into supported ink.
+        intended[i]=max(top,min(ref,ink_y-8,max(allowed,top)))
+    # Regularization eliminates single-pixel vertical needles; do not smooth
+    # down through high ink peaks. A rolling low quantile is deliberately
+    # conservative with ascenders.
+    smooth=smooth_upper(intended, radius=9)
+    smooth=np.minimum(smooth,np.maximum(raw_top,intended-8))
+    # Clamp to already-existing candidate: only removal is allowed.
+    smooth=np.maximum(raw_top,smooth)
     changes=0
-    for x in xs:
-        t=new_top[x]; bottom=new_bottom[x]
-        if bottom<=t:continue
-        ref=int(orig_top[x]) if original_present[x] else typical_orig
-        if ref-t<14:continue
-        lo=max(0,x-15);hi=min(W,x+16)
-        local_ink=ink[t:min(bottom+1,ref+8),lo:hi]
-        yy,xx=np.where(local_ink)
-        if len(yy):
-            # Keep high ink but reject small isolated specks.
-            hist=np.bincount(yy,minlength=local_ink.shape[0])
-            cumulative=np.convolve(hist,np.ones(7,dtype=int),mode='same')
-            valid=np.where(cumulative>=3)[0]
-            ink_top=t+int(valid[0]) if len(valid) else ref
-        else:ink_top=ref
-        # Leave 7px above the highest supported ink; trim only expansion
-        # beyond original by >=14px, never push below original upper mask.
-        clip_y=max(t,min(ref,ink_top-7))
-        if clip_y>t+13:
-            proposed[t:clip_y,x]=0
-            changes+=clip_y-t
+    for i,x in enumerate(xs):
+        target=int(round(smooth[i]))
+        if target-cand_top[x]<9:continue
+        # Each column keeps all candidate pixels at or below the new top.
+        proposed[int(cand_top[x]):target,x]=0
+        changes+=target-int(cand_top[x])
+    # Small smoothing of the binary top mask prevents disconnected fine spikes.
     contours,_=cv2.findContours(proposed,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
     if len(contours)!=1 or cv2.contourArea(contours[0])<20:
-        return new,{'status':'unchanged','reason':'hybrid became disconnected or invalid'}
-    poly=cv2.approxPolyDP(contours[0],1.25,True)[:,0,:]
-    if len(poly)<3:return new,{'status':'unchanged','reason':'degenerate polygon'}
-    return poly,{'status':'proposed','trimmed_pixels':int(changes),
-                 'original_area_px':int(original.sum()/255),
-                 'candidate_area_px':int(line_mask(new,(H,W)).sum()/255),
-                 'hybrid_area_px':int(proposed.sum()/255)}
+        return new,{'status':'unchanged','reason':'hybrid disconnected'}
+    poly=cv2.approxPolyDP(contours[0],2.0,True)[:,0,:]
+    if len(poly)<3:return new,{'status':'unchanged','reason':'degenerate'}
+    return poly,dict(status='proposed',trimmed_pixels=int(changes),
+       upper_budget_px=round(budget,2),
+       original_area_px=int(np.count_nonzero(original)),
+       candidate_area_px=int(np.count_nonzero(line_mask(new,(H,W)))),
+       hybrid_area_px=int(np.count_nonzero(proposed)))
 
 def panel(image,poly,title,color,rect):
     x0,y0,x1,y1=rect
