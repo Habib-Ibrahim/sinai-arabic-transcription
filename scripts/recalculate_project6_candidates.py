@@ -81,6 +81,8 @@ def main():
     p.add_argument('--limit-pages',type=int,default=1000)
     p.add_argument('--line-offset',choices=['baseline','topline','centerline'],required=True)
     p.add_argument('--max-documents',type=int,default=None)
+    p.add_argument('--document-ids',nargs='*',type=int,help='Restrict to document IDs in frozen Project 6 backup')
+    p.add_argument('--dry-run',action='store_true',help='Audit source/image matching without generating masks')
     a=p.parse_args()
     for source in [a.backup_dir,a.images_root]:
         if not source.is_dir():p.error(f'Not a directory: {source}')
@@ -93,6 +95,10 @@ def main():
         if path.is_file() and path.suffix.lower() in ('.png','.jpg','.jpeg','.tif','.tiff','.webp'):
             image_index.setdefault(path.stem.casefold(),[]).append(path)
     archives=sorted(a.backup_dir.glob('document_*.zip'))
+    if a.document_ids:
+        wanted={f'document_{n}.zip' for n in a.document_ids}
+        archives=[z for z in archives if z.name in wanted]
+        if len(archives)!=len(wanted):p.error('Some --document-ids are absent from backup')
     if a.max_documents is not None:archives=archives[:a.max_documents]
     manifest=a.output_dir/'pages.jsonl'
     completed=set()
@@ -122,6 +128,11 @@ def main():
                         dims=int(page.get('imageWidth')),int(page.get('imageHeight'))
                         image,n=find_image(member,image_index,dims)
                         if image is None:raise ValueError(f'Image resolution/name match count={n}')
+                        if a.dry_run:
+                            record.update(status='image_match_verified',image=str(image),input_xml_sha256=hashbytes(xml))
+                            success+=1
+                            log.write(json.dumps(record,ensure_ascii=False)+'\\n');log.flush()
+                            continue
                         with Image.open(image) as opened:im=opened.convert('L')
                         calc,failed=compute(root,im,a.line_offset)
                         if calc==0:raise ValueError('No successful mask recalculations')
