@@ -47,15 +47,41 @@ def main():
     candidates.sort(key=lambda x:x[0],reverse=True)
     a.output_dir.mkdir(parents=True,exist_ok=True)
     out=a.output_dir/'side_by_side';out.mkdir(exist_ok=True)
-    chosen=[];counts=Counter();seen=set()
+    chosen=[];counts=Counter();seen=set();shape_rejections=Counter();archives={};geometry_cache={}
     for score,r in candidates:
         doc=r['source_archive'];page=(doc,r['member'])
         if counts[doc]>=a.per_document or page not in entries:continue
         # Allow at most two cases from one page to ensure diversity.
         if sum(1 for item in chosen if (item[1]['source_archive'],item[1]['member'])==page)>=2:continue
+        # Fail closed on fragment/vertical and page-edge artifacts: this track
+        # is specifically for long horizontal *text-line* mask recovery.
+        try:
+            if doc not in archives:archives[doc]=zipfile.ZipFile(a.backup_dir/doc)
+            if page not in geometry_cache:
+                geometry_cache[page]=(
+                    read_polys(archives[doc].read(page[1])),
+                    read_polys(Path(entries[page]['output']).read_bytes()))
+            original,candidate=geometry_cache[page]
+            lid=r['line_id']
+            if lid not in original or lid not in candidate:raise ValueError('Missing line ID')
+            old=original[lid];new=candidate[lid]
+            ow=int(np.ptp(old[:,0]));oh=int(np.ptp(old[:,1]))
+            nw=int(np.ptp(new[:,0]));nh=int(np.ptp(new[:,1]))
+            if ow<160 or nw<160 or ow<3*max(1,oh) or nw<3*max(1,nh):
+                shape_rejections['fragment_or_nonhorizontal']+=1;continue
+            if nw>ow*1.5 or nh>oh*5:
+                shape_rejections['disproportionate_expansion']+=1;continue
+            # Use real image dimensions; do not reward recovery into page edges.
+            from PIL import Image
+            with Image.open(entries[page]['image']) as img:
+                W,H=img.size
+            if min(old[:,0].min(),new[:,0].min())<W*.025 or max(old[:,0].max(),new[:,0].max())>W*.975 or min(old[:,1].min(),new[:,1].min())<H*.025 or max(old[:,1].max(),new[:,1].max())>H*.975:
+                shape_rejections['near_image_edge']+=1;continue
+        except Exception:
+            shape_rejections['geometry_unavailable']+=1;continue
         chosen.append((score,r));counts[doc]+=1
         if len(chosen)>=a.top:break
-    archives={};review=[];errors=[]
+    review=[];errors=[]
     try:
         for rank,(score,r) in enumerate(chosen,1):
             key=(r['source_archive'],r['member'])
@@ -85,7 +111,7 @@ def main():
     if review:
         with (a.output_dir/'review_index.csv').open('w',newline='',encoding='utf8') as f:
             w=csv.DictWriter(f,fieldnames=list(review[0]));w.writeheader();w.writerows(review)
-    summary=dict(eligible_lines=len(candidates),review_images=len(review),
+    summary=dict(eligible_lines=len(candidates),geometry_rejections=dict(shape_rejections),review_images=len(review),
                  documents=len({r['document'] for r in review}),errors=errors,
                  caveat='Heuristic prioritization only; human visual confirmation required.')
     (a.output_dir/'summary.json').write_text(json.dumps(summary,indent=2))
