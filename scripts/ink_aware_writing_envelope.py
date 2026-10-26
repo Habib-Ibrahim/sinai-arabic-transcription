@@ -91,20 +91,37 @@ def run_page(page,src,impath):
     # using an outer percentile rather than an absolute extreme.
     grid=np.array(page.get('grid_y') or [r['y'] for r in evidence],float)
     result=[]
+    # A page-wide reference comes from central, long lines, never from the
+    # final short/terminal line. Local deviations require corroboration.
+    robust_left=float(np.median([z['ink_left'] for z in evidence]))
+    robust_right=float(np.median([z['ink_right'] for z in evidence]))
     for y in grid:
         neighbors=[z for z in evidence if abs(z['y']-y)<=2.6*spacing]
         if len(neighbors)<3:
             result.append(dict(y=round(float(y),1),left=coarse_left,right=coarse_right,
                 support=len(neighbors),confidence=0,reason='fixed_fallback'));continue
         ls=np.array([z['ink_left'] for z in neighbors]);rs=np.array([z['ink_right'] for z in neighbors])
-        # Recurrent protrusion on at least two rows; robust outer percentile
-        # intentionally permits shifts larger than the old 12%-spacing cap.
+        # A one-sided last/first row cannot anchor a boundary shift.
+        before=sum(z['y']<y-.3*spacing for z in neighbors)
+        after=sum(z['y']>y+.3*spacing for z in neighbors)
+        if before<1 or after<1:
+            result.append(dict(y=round(float(y),1),left=round(robust_left,1),right=round(robust_right,1),
+                support=len(neighbors),confidence=0,reason='terminal_or_one_sided_fallback'))
+            continue
+        # Candidate margins from recurrent ink in a balanced neighborhood.
         left=float(np.quantile(ls,.30));right=float(np.quantile(rs,.70))
         # Reject extreme outliers by requiring line-to-line continuity of the
         # probable body, not by clamping back to fixed grey boundary.
         median_l=float(np.median(ls));median_r=float(np.median(rs))
         guard=max(25,.70*spacing)
         left=max(left,median_l-guard);right=min(right,median_r+guard)
+        # An inward shift must be corroborated by the majority of neighboring
+        # lines; a short final row cannot redefine the page's writing area.
+        inward_guard=max(18,.16*spacing)
+        if left>robust_left+inward_guard and np.count_nonzero(ls>robust_left+inward_guard)<4:
+            left=robust_left
+        if right<robust_right-inward_guard and np.count_nonzero(rs<robust_right-inward_guard)<4:
+            right=robust_right
         confidence=min(1.,(len(neighbors)-2)/4)
         result.append(dict(y=round(float(y),1),left=round(left,1),right=round(right,1),
             support=len(neighbors),confidence=round(confidence,2),reason='ink_supported'))
@@ -146,7 +163,7 @@ def main():
                 results.append(fit)
             except Exception as exc:
                 results.append(dict(page=stem,status='error',reason=str(exc)))
-        (dest/'ink_envelope.json').write_text(json.dumps(dict(method='image_aware_body_envelope_v1',
+        (dest/'ink_envelope.json').write_text(json.dumps(dict(method='image_aware_body_envelope_v2_terminal_guard',
           read_only=True,pages=results),indent=2,ensure_ascii=False),encoding='utf8')
         summary.append(dict(manuscript=manuscript,pages=len(results),overlays=done,
             insufficient=sum(x['status']=='insufficient_ink_evidence' for x in results),
