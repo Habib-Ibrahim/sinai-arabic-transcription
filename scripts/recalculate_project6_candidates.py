@@ -7,7 +7,7 @@ and a JSONL manifest of successes/failures. --limit-pages 1000 for pilot.
 Requires matching full-resolution image files: --images-root directory indexed
 by source page filename. Ambiguous or missing images are SKIPPED (fail closed).
 """
-import argparse,hashlib,json,os,re,sys,tempfile,zipfile
+import argparse,csv,hashlib,json,os,re,sys,tempfile,zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from PIL import Image
@@ -88,6 +88,8 @@ def main():
     p.add_argument('--line-offset',choices=['baseline','topline','centerline'],required=True)
     p.add_argument('--max-documents',type=int,default=None)
     p.add_argument('--document-ids',nargs='*',type=int,help='Restrict to document IDs in frozen Project 6 backup')
+    p.add_argument('--pilot-manifest',type=Path,help='Strict CSV whitelist (source_archive, member, document_id)')
+    p.add_argument('--offsets-csv',type=Path,help='Verified per-document offsets from Django')
     p.add_argument('--dry-run',action='store_true',help='Audit source/image matching without generating masks')
     a=p.parse_args()
     for source in [a.backup_dir,a.images_root]:
@@ -96,6 +98,17 @@ def main():
     if a.output_dir.resolve()==a.backup_dir.resolve() or a.output_dir.resolve()==a.images_root.resolve():
         p.error('Output directory must not be the source')
     a.output_dir.mkdir(parents=True,exist_ok=True)
+    chosen=None
+    offsets={}
+    if a.pilot_manifest:
+        if not a.offsets_csv:p.error('--pilot-manifest requires --offsets-csv')
+        with a.pilot_manifest.open(newline='',encoding='utf8') as pf:
+            chosen={(r['source_archive'],r['member']):int(r['document_id']) for r in csv.DictReader(pf)}
+        with a.offsets_csv.open(newline='',encoding='utf8') as of:
+            offsets={int(r['document_id']):r['line_offset'] for r in csv.DictReader(of)}
+        if not chosen:p.error('Pilot manifest empty')
+        if any(x not in ('baseline','topline','centerline') for x in offsets.values()):p.error('Unknown line offsets')
+        if not set(chosen.values()).issubset(offsets):p.error('Missing document line-offset entries')
     archives=sorted(a.backup_dir.glob('document_*.zip'))
     if a.document_ids:
         wanted={f'document_{n}.zip' for n in a.document_ids}
@@ -120,9 +133,13 @@ def main():
                     if handled>=a.limit_pages:break
                     if not member.lower().endswith('.xml') or Path(member).name.lower()=='mets.xml':continue
                     key=(archive.name,member)
+                    if chosen is not None and key not in chosen:continue
                     if key in completed:continue
                     handled+=1
-                    record=dict(source_archive=archive.name,member=member,source_sha256=digestfile(archive))
+                    doc_id=int(archive.stem.split('_')[-1])
+                    if chosen is not None and chosen[key]!=doc_id:raise ValueError('Pilot document-ID mismatch')
+                    actual_offset=offsets[doc_id] if chosen is not None else a.line_offset
+                    record=dict(source_archive=archive.name,member=member,document_id=doc_id,source_sha256=digestfile(archive))
                     try:
                         xml=z.read(member)
                         root=ET.fromstring(xml)
@@ -136,7 +153,7 @@ def main():
                             log.write(json.dumps(record,ensure_ascii=False)+'\n');log.flush()
                             continue
                         with Image.open(image) as opened:im=opened.convert('L')
-                        calc,failed=compute(root,im,a.line_offset)
+                        calc,failed=compute(root,im,actual_offset)
                         if calc==0:raise ValueError('No successful mask recalculations')
                         target=a.output_dir/'candidates'/archive.stem
                         safe_member=Path(member)
@@ -152,12 +169,14 @@ def main():
                         record.update(status='candidate_saved',output=str(destination),
                            input_xml_sha256=hashbytes(xml),candidate_xml_sha256=hashbytes(payload),
                            image=str(image),image_sha256=digestfile(image),
-                           lines_recalculated=calc,lines_failed=failed,line_offset=a.line_offset)
+                           lines_recalculated=calc,lines_failed=failed,line_offset=actual_offset)
                         success+=1
                     except Exception as exc:
                         record.update(status='skipped',reason=str(exc));skipped+=1
                     log.write(json.dumps(record,ensure_ascii=False)+'\n');log.flush()
             print(f'{archive.name}: visited {handled} new pages; candidates {success}, skipped {skipped}',flush=True)
+    if chosen is not None and not completed and handled!=len(chosen) and a.limit_pages>=len(chosen):
+        print('WARNING: Did not visit every pilot manifest page',file=sys.stderr)
     print(json.dumps(dict(new_pages=handled,candidates=success,skipped=skipped,
                           manifest=str(manifest),image_lookup='document_id_scoped'),indent=2))
 if __name__=='__main__':main()
