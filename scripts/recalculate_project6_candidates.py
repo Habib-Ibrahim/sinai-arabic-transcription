@@ -131,7 +131,7 @@ def main():
                         if a.dry_run:
                             record.update(status='image_match_verified',image=str(image),input_xml_sha256=hashbytes(xml))
                             success+=1
-                            log.write(json.dumps(record,ensure_ascii=False)+'\\n');log.flush()
+                            log.write(json.dumps(record,ensure_ascii=False)+'\n');log.flush()
                             continue
                         with Image.open(image) as opened:im=opened.convert('L')
                         calc,failed=compute(root,im,a.line_offset)
