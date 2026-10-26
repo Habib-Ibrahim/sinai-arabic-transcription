@@ -13,7 +13,9 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 import cv2,numpy as np
 
-def lt(e):return e.tag.rsplit('}',1)[-1]
+def lt(e):
+    tag=e if isinstance(e,str) else e.tag
+    return tag.rsplit('}',1)[-1]
 def polygons(blob):
     root=ET.fromstring(blob);res={}
     for el in root.iter():
