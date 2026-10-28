@@ -18,14 +18,12 @@ def local(t):return t.rsplit('}',1)[-1]
 def image_for(root,did,member,size):
     folder=root/'documents'/str(did)
     if not folder.is_dir():return None
-    choices=[]
-    for ext in ('.jpg','.jpeg','.png','.tif','.tiff','.webp'):
-        choices.extend(p for p in folder.glob('*') if p.is_file() and p.stem.casefold()==Path(member).stem.casefold() and p.suffix.lower()==ext)
+    allowed={'.jpg','.jpeg','.png','.tif','.tiff','.webp'}
+    stem=Path(member).stem.casefold()
+    choices=[p for p in folder.iterdir() if p.is_file() and p.stem.casefold()==stem and p.suffix.lower() in allowed]
     valid=[]
     for p in choices:
         try:
-            im=cv2.imread(str(p),cv2.IMREAD_REDUCED_COLOR_4)
-            if im is None:continue
             # Full image dimensions checked using Pillow header only.
             from PIL import Image
             with Image.open(p) as hdr:
