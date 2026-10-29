@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/raw/
+data/work/
+data/output/
+data/first_pages/
+data/verified_first_pages/
+data/segmentation_overlays/
+data/dot_recovery_pilot*/
+*.mlmodel
+*.pt
+*.pth
+*.zip
+.DS_Store
