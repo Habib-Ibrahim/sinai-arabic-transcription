@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="512" viewBox="0 0 1000 512" role="img" aria-labelledby="title">
+<title id="title">Estimated human hours with and without a first automated pass</title>
+<rect width="1000" height="512" rx="16" fill="#faf7ef"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#153d38"><text x="38" y="51" font-size="31" font-weight="700">Human time for 239,631 segmented pages</text>
+<text x="38" y="88" font-size="21" fill="#45605a">Projected workload, including manual checks and repairs</text>
+<text x="38" y="147" font-size="19" font-weight="700">Time per page</text>
+<text x="215" y="147" font-size="19" font-weight="700">Hours of editorial work</text>
+<text x="946" y="147" font-size="19" text-anchor="end" font-weight="700">Hours saved</text>
+<text x="38" y="196" font-size="22" >3 min</text>
+<rect x="215" y="169" width="523" height="37" rx="3" fill="#e1e9e2"/><rect x="215" y="169" width="523" height="37" rx="3" fill="#526660"/><text x="725" y="195" font-size="21" text-anchor="end" font-weight="700" fill="white">11,982</text>
+<text x="946" y="196" font-size="22" text-anchor="end" >Baseline</text>
+<text x="38" y="261" font-size="22" >2 min 30 s</text>
+<rect x="215" y="234" width="523" height="37" rx="3" fill="#e1e9e2"/><rect x="215" y="234" width="435.8333333333333" height="37" rx="3" fill="#36786c"/><text x="637.8333333333333" y="260" font-size="21" text-anchor="end" font-weight="700" fill="white">9,985</text>
+<text x="946" y="261" font-size="22" text-anchor="end" >1,997</text>
+<text x="38" y="326" font-size="22" font-weight="700">2 min</text>
+<rect x="215" y="299" width="523" height="37" rx="3" fill="#e1e9e2"/><rect x="215" y="299" width="348.6666666666667" height="37" rx="3" fill="#0c584e"/><text x="550.6666666666667" y="325" font-size="21" text-anchor="end" font-weight="700" fill="white">7,988</text>
+<text x="946" y="326" font-size="22" text-anchor="end" font-weight="700">3,994</text>
+<text x="38" y="391" font-size="22" >1 min 30 s</text>
+<rect x="215" y="364" width="523" height="37" rx="3" fill="#e1e9e2"/><rect x="215" y="364" width="261.5" height="37" rx="3" fill="#36786c"/><text x="463.5" y="390" font-size="21" text-anchor="end" font-weight="700" fill="white">5,991</text>
+<text x="946" y="391" font-size="22" text-anchor="end" >5,991</text>
+<path d="M38 435H962" stroke="#bdcac0"/><text x="38" y="478" font-size="24" font-weight="700" fill="#176558">One minute less per page would save 499 eight-hour working days.</text>
+</g></svg>

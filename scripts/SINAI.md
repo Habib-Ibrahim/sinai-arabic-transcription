@@ -21,4 +21,4 @@ Repeat the full command with the same destination to resume. Completed archives 
 
 Each package contains a page inventory and geometry XML. The export checks page, line and segmented-page totals against the initial database query. The verification script checks the archive checksums, page IDs, XML hashes, allowed element names and counts. Use `--partial` during export to inspect documents with completed JSON records. Use `--quick` for hashes and indexes only.
 
-The verification command for the finished GitHub snapshot is `python3 scripts/verify_snapshot.py segmentations/2026-12-15` once the complete.json manifest is present. The private database, original images and transcription layers are unnecessary for verification.
+The verification command for the finished GitHub snapshot is `python3 scripts/verify_snapshot.py segmentations/2026-12-15`. The private database, original images and transcription layers are unnecessary for verification.

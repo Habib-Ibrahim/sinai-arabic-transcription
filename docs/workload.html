@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinai Arabic Transcription | Editorial workload</title>
+<style>
+*{box-sizing:border-box}body{max-width:880px;margin:6vh auto;padding:0 24px;background:#faf7ef;color:#143832;font:17px/1.5 system-ui,sans-serif}h1{font:normal clamp(30px,5vw,47px)/1.1 Georgia,serif;margin:12px 0}strong,h2{color:#176558}form,section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:18px;margin:26px 0}label{font-weight:600;font-size:15px}input{display:block;width:100%;margin-top:7px;border:1px solid #79988f;background:#fff;color:inherit;padding:12px;font:inherit;border-radius:5px}button{padding:10px 16px;margin:0 6px 6px 0;border:1px solid #176558;border-radius:5px;background:white;color:#17554a;font:inherit;cursor:pointer}button:hover{background:#e5eee8}output{display:block;background:#124c43;color:white;padding:22px;border-radius:9px}output b{display:block;font:normal 32px Georgia,serif}section{margin:0 0 18px}p{max-width:76ch}small{display:block;margin:16px 0}
+</style>
+<strong>Sinai Arabic Transcription</strong>
+<h1>How much editorial time could we save?</h1>
+<p>Compare manual correction with an automated first pass followed by human review. Enter the average time editors spend on a page, including any rework.</p>
+<button id="all">Principal collection</button><button id="sample">200-page example</button>
+<form id="inputs">
+<label>Pages with lines<input id="count" type="number" min="1" required value="239631"></label>
+<label>Manual minutes per page<input id="manual" type="number" min="0.01" step="any" required value="3"></label>
+<label>Minutes after automation<input id="after" type="number" min="0" step="any" required value="2"></label>
+<label>Contributors<input id="people" type="number" min="1" required value="4"></label>
+<label>Hours per person each week<input id="hours" type="number" min="0.1" max="168" step="any" required value="5"></label>
+</form>
+<output aria-live="polite" id="results"></output>
+<small>Planning scenarios only. The estimates assume evenly shared work and exclude machine runtime, setup and coordination. One working day equals eight hours. A negative saving means additional work.</small>
+<script>
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+function update(){
+ const out=el('results');
+ if(!el('inputs').checkValidity()){out.textContent='Please check the input values.';return}
+ const [n,m,a,p,h]=['count','manual','after','people','hours'].map(id=>el(id).valueAsNumber);
+ const before=n*m/60,remaining=n*a/60,saved=n*(m-a)/60;
+ out.innerHTML='<section>'+[[before,'manual hours'],[remaining,'hours after automation'],[saved,'hours saved'],[saved/8,'working days saved'],[saved/p,'hours saved per contributor'],[100*saved/before,'% reduction in human time']].map(([v,s])=>'<div><b>'+fmt(v)+'</b>'+s+'</div>').join('')+'</section>Estimated team duration in weeks · '+fmt(before/(p*h))+' manually, '+fmt(remaining/(p*h))+' after automation.';
+}
+el('inputs').oninput=update;el('inputs').onsubmit=e=>e.preventDefault();
+for(const [id,n] of [['all',239631],['sample',200]])el(id).onclick=()=>{el('inputs').reset();el('count').value=n;update()};update();
+</script></html>

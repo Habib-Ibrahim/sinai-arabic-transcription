@@ -1,0 +1,13 @@
+date,source,measure,unit,count
+2026-12-07,sinai-180-review-v1,preselected,pages,100
+2026-12-07,sinai-180-review-v1,random,pages,60
+2026-12-07,sinai-180-review-v1,corrected_controls,pages,20
+2026-12-07,sinai-180-review-v1,flagged_overall,pages,135
+2026-12-07,sinai-180-review-v1,flagged_random,pages,31
+2026-12-08,sinai-180-review-v1,reviewed,pages,30
+2026-12-08,sinai-180-review-v1,missed_issue_marked,pages,5
+2026-12-08,sinai-180-review-v1,fragment_confirm,decisions,80
+2026-12-08,sinai-180-review-v1,fragment_adjust,decisions,24
+2026-12-08,sinai-180-review-v1,overlap_confirm,decisions,23
+2026-12-08,sinai-180-review-v1,overlap_adjust,decisions,6
+2026-12-08,sinai-180-review-v1,repeated_vertex_accept,decisions,3

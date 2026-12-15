@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="289" viewBox="0 0 1000 289" role="img" aria-labelledby="title">
+<title id="title">Line coverage across the principal collection</title>
+<rect width="1000" height="289" rx="16" fill="#faf7ef"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#153d38"><circle cx="151" cy="144" r="103" fill="none" stroke="#c08b4a" stroke-width="20"/>
+<circle cx="151" cy="144" r="103" fill="none" stroke="#176558" stroke-width="20" pathLength="249459" stroke-dasharray="239631 9828" transform="rotate(-90 151 144)"/>
+<text x="151" y="149" font-size="43" text-anchor="middle" font-weight="700">96.06%</text>
+<text x="151" y="180" font-size="19" text-anchor="middle">with lines</text>
+
+<text x="314" y="60" font-size="32" font-weight="700">Segmentation coverage</text>
+
+<text x="314" y="102" font-size="22" >597 principal documents   ·   249,459 page records</text>
+
+<circle cx="323" cy="141" r="8" fill="#176558"/><circle cx="323" cy="181" r="8" fill="#c08b4a"/>
+<text x="348" y="149" font-size="23" font-weight="700">239,631 pages with at least one line</text>
+
+<text x="348" y="189" font-size="23" >9,828 pages without lines</text>
+
+<path d="M314 213H946" stroke="#bdcac0"/>
+<text x="314" y="253" font-size="23" fill="#176558">5,035,187 lines   ·   21.0 lines per segmented page</text>
+</g></svg>
