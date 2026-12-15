@@ -2,7 +2,7 @@
 
 Snapshot of 15 December 2026 · [Document inventory](documents.csv) · [Comparison with the first batch](comparison.csv) · [Checksums and package details](packages.json)
 
-Upload in progress. **78 of 640** document packages are available. Links identify the verified files included in this commit. Counts below cover the entire inventory.
+Upload in progress. **121 of 640** document packages are available. Links identify the verified files included in this commit. Counts below cover the entire inventory.
 
 ## Find a manuscript
 
@@ -33,7 +33,7 @@ The principal records contain 9,828 pages without lines. Of these, 4,634 belong 
 | --- | ---: | ---: | ---: | ---: |
 | [105](collection/doc-0070.zip) | 70 | 0 | 504 | 0 |
 | [114](collection/doc-0076.zip) | 76 | 0 | 977 | 0 |
-| 161 (pending) | 120 | 0 | 563 | 0 |
+| [161](collection/doc-0120.zip) | 120 | 0 | 563 | 0 |
 | 229 (pending) | 175 | 0 | 295 | 0 |
 | 368 (pending) | 361 | 0 | 511 | 0 |
 | 370 (pending) | 362 | 0 | 411 | 0 |
@@ -48,6 +48,6 @@ The principal records contain 9,828 pages without lines. Of these, 4,634 belong 
 
 ## Verification
 
-The package list includes SHA-256 digests for every linked ZIP. Each archive has been checked against the page index and live inventory before upload. Technical checks do not establish scholarly review or the accuracy of segmentation against the images.
+The package list includes a SHA-256 digest or Git blob ID for each linked ZIP. Each archive has been checked against the page index and live inventory before upload. Technical checks do not establish scholarly review or the accuracy of segmentation against the images.
 
 See [the export instructions](../../scripts/SINAI.md) for reproduction and resuming an interrupted job.
