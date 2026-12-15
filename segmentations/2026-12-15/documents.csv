@@ -1,0 +1,641 @@
+doc,title,group,project,pages,lines,segmented,empty
+1,Sinai 10,samples,sinai,2,53,2,0
+2,Sinai 11,samples,sinai,2,36,2,0
+3,Sinai 12,samples,sinai,3,48,3,0
+4,Sinai 13,samples,sinai,2,34,2,0
+5,Sinai 14,samples,sinai,2,47,2,0
+6,Sinai 15,samples,sinai,2,42,2,0
+7,Sinai 17,samples,sinai,3,39,3,0
+8,Sinai 18,samples,sinai,3,43,3,0
+9,Sinai 20,samples,sinai,3,28,3,0
+10,Sinai 21,samples,sinai,2,27,2,0
+11,Sinai 23,samples,sinai,2,26,2,0
+12,Sinai 24,samples,sinai,2,25,2,0
+13,Sinai 25,samples,sinai,2,29,2,0
+14,Sinai 100,samples,sinai,2,45,2,0
+15,Sinai 200,samples,sinai,3,49,3,0
+16,Sinai 202,samples,sinai,3,101,3,0
+17,Sinai 205,samples,sinai,3,135,3,0
+18,Sinai 207,samples,sinai,3,38,3,0
+20,Sinai 208,samples,sinai,3,17,1,2
+21,Sinai 211,samples,sinai,3,39,3,0
+22,Sinai 212,samples,sinai,2,25,2,0
+23,Sinai 213,samples,sinai,3,30,3,0
+24,Sinai 214,samples,sinai,3,49,3,0
+25,Sinai 217,samples,sinai,4,48,4,0
+26,Sinai 218,samples,sinai,4,44,4,0
+27,Sinai 219,samples,sinai,3,37,3,0
+28,Sinai 220,samples,sinai,3,32,3,0
+29,Sinai 221,samples,sinai,3,38,3,0
+30,Sinai 271,samples,sinai,3,57,3,0
+31,Sinai 272,samples,sinai,3,45,3,0
+32,Sinai 273,samples,sinai,3,53,3,0
+33,Sinai 274,samples,sinai,3,58,3,0
+34,Sinai 281,samples,sinai,3,56,3,0
+35,Sinai 282,samples,sinai,2,53,2,0
+36,Sinai 285,samples,sinai,3,54,3,0
+37,Sinai 601,samples,sinai,3,37,3,0
+38,Sinai 597,samples,sinai,3,44,3,0
+39,Sinai 238,samples,sinai,3,35,3,0
+40,Sinai 239,samples,sinai,3,37,3,0
+41,Sinai 178,samples,sinai,3,42,3,0
+42,Sinai 289,samples,sinai,3,55,3,0
+43,Sinai 29,samples,sinai,3,40,3,0
+44,Sinai 291,samples,sinai,3,53,3,0
+45,Sinai Ar. 291,gospel,anthonys-gospel,825,15237,813,12
+46,Sinai Ar. 286 Commentary on Mt pt 1,gospel,anthonys-gospel,722,14722,718,4
+47,Sinai Ar. 76 Gospel,gospel,anthonys-gospel,655,11118,635,20
+48,Sinai Ar. 001,collection,sinai-all-manuscripts-htr,307,9527,304,3
+49,Sinai Ar. 002,collection,sinai-all-manuscripts-htr,539,10689,537,2
+50,Sinai Ar. 010,collection,sinai-all-manuscripts-htr,421,9034,421,0
+51,Sinai Ar. 011,collection,sinai-all-manuscripts-htr,362,9233,362,0
+52,Sinai Ar. 012,collection,sinai-all-manuscripts-htr,250,4382,244,6
+53,Sinai Ar. 013,collection,sinai-all-manuscripts-htr,781,15038,780,1
+54,Sinai Ar. 014,collection,sinai-all-manuscripts-htr,276,6178,264,12
+55,Sinai Ar. 015,collection,sinai-all-manuscripts-htr,304,7020,295,9
+56,Sinai Ar. 017,collection,sinai-all-manuscripts-htr,410,9614,401,9
+57,Sinai Ar. 018,collection,sinai-all-manuscripts-htr,509,9210,500,9
+58,Sinai Ar. 020,collection,sinai-all-manuscripts-htr,466,8828,466,0
+59,Sinai Ar. 021,collection,sinai-all-manuscripts-htr,404,6495,396,8
+60,Sinai Ar. 023,collection,sinai-all-manuscripts-htr,386,8639,376,10
+61,Sinai Ar. 024,collection,sinai-all-manuscripts-htr,429,7586,421,8
+62,Sinai Ar. 025,collection,sinai-all-manuscripts-htr,346,7359,337,9
+63,Sinai Ar. 026,collection,sinai-all-manuscripts-htr,274,5936,265,9
+64,Sinai Ar. 027,collection,sinai-all-manuscripts-htr,302,7229,292,10
+65,Sinai Ar. 029,collection,sinai-all-manuscripts-htr,236,3937,228,8
+66,Sinai Ar. 100,collection,sinai-all-manuscripts-htr,400,8398,390,10
+67,Sinai Ar. 102,collection,sinai-all-manuscripts-htr,446,8653,438,8
+68,Sinai Ar. 103,collection,sinai-all-manuscripts-htr,632,13382,622,10
+69,Sinai Ar. 104,collection,sinai-all-manuscripts-htr,606,10200,598,8
+70,Sinai Ar. 105,collection,sinai-all-manuscripts-htr,504,0,0,504
+71,Sinai Ar. 109,collection,sinai-all-manuscripts-htr,655,13014,637,18
+72,Sinai Ar. 110,collection,sinai-all-manuscripts-htr,478,8666,466,12
+73,Sinai Ar. 111,collection,sinai-all-manuscripts-htr,662,11514,647,15
+74,Sinai Ar. 112,collection,sinai-all-manuscripts-htr,342,6209,332,10
+75,Sinai Ar. 113,collection,sinai-all-manuscripts-htr,376,7414,366,10
+76,Sinai Ar. 114,collection,sinai-all-manuscripts-htr,977,0,0,977
+77,Sinai Ar. 115,collection,sinai-all-manuscripts-htr,568,10786,558,10
+78,Sinai Ar. 116,collection,sinai-all-manuscripts-htr,426,12680,416,10
+79,Sinai Ar. 117,collection,sinai-all-manuscripts-htr,288,5786,279,9
+80,Sinai Ar. 118,collection,sinai-all-manuscripts-htr,485,15761,478,7
+81,Sinai Ar. 119,collection,sinai-all-manuscripts-htr,884,16462,874,10
+82,Sinai Ar. 121,collection,sinai-all-manuscripts-htr,734,14728,722,12
+83,Sinai Ar. 122,collection,sinai-all-manuscripts-htr,657,13153,651,6
+84,Sinai Ar. 123,collection,sinai-all-manuscripts-htr,404,6746,390,14
+85,Sinai Ar. 124,collection,sinai-all-manuscripts-htr,484,9510,475,9
+86,Sinai Ar. 125,collection,sinai-all-manuscripts-htr,504,9413,493,11
+87,Sinai Ar. 127,collection,sinai-all-manuscripts-htr,494,10557,486,8
+88,Sinai Ar. 128,collection,sinai-all-manuscripts-htr,558,15941,551,7
+89,Sinai Ar. 129,collection,sinai-all-manuscripts-htr,800,15096,790,10
+90,Sinai Ar. 130,collection,sinai-all-manuscripts-htr,284,5835,274,10
+91,Sinai Ar. 131,collection,sinai-all-manuscripts-htr,267,6345,255,12
+92,Sinai Ar. 132,collection,sinai-all-manuscripts-htr,1048,18379,1043,5
+93,Sinai Ar. 133,collection,sinai-all-manuscripts-htr,287,6198,280,7
+94,Sinai Ar. 134,collection,sinai-all-manuscripts-htr,767,17360,746,21
+95,Sinai Ar. 135,collection,sinai-all-manuscripts-htr,486,12854,486,0
+96,Sinai Ar. 136,collection,sinai-all-manuscripts-htr,591,11752,573,18
+97,Sinai Ar. 137,collection,sinai-all-manuscripts-htr,790,15887,779,11
+98,Sinai Ar. 138,collection,sinai-all-manuscripts-htr,709,17380,700,9
+99,Sinai Ar. 139,collection,sinai-all-manuscripts-htr,352,6874,345,7
+100,Sinai Ar. 140,collection,sinai-all-manuscripts-htr,212,5521,203,9
+101,Sinai Ar. 141,collection,sinai-all-manuscripts-htr,260,3976,250,10
+102,Sinai Ar. 142,collection,sinai-all-manuscripts-htr,658,11849,650,8
+103,Sinai Ar. 143,collection,sinai-all-manuscripts-htr,412,8483,403,9
+104,Sinai Ar. 144,collection,sinai-all-manuscripts-htr,420,6825,411,9
+105,Sinai Ar. 145,collection,sinai-all-manuscripts-htr,344,5578,329,15
+106,Sinai Ar. 146,collection,sinai-all-manuscripts-htr,121,1122,114,7
+107,Sinai Ar. 147,collection,sinai-all-manuscripts-htr,559,14240,549,10
+108,Sinai Ar. 148,collection,sinai-all-manuscripts-htr,556,10926,541,15
+109,Sinai Ar. 149,collection,sinai-all-manuscripts-htr,210,2944,201,9
+110,Sinai Ar. 150,collection,sinai-all-manuscripts-htr,638,12141,628,10
+111,Sinai Ar. 151,collection,sinai-all-manuscripts-htr,548,13716,537,11
+112,Sinai Ar. 152,collection,sinai-all-manuscripts-htr,612,12610,603,9
+113,Sinai Ar. 153,collection,sinai-all-manuscripts-htr,474,8589,464,10
+114,Sinai Ar. 154,collection,sinai-all-manuscripts-htr,285,7493,280,5
+115,Sinai Ar. 155,collection,sinai-all-manuscripts-htr,198,4350,188,10
+116,Sinai Ar. 156,collection,sinai-all-manuscripts-htr,514,10449,503,11
+117,Sinai Ar. 158,collection,sinai-all-manuscripts-htr,372,9118,363,9
+118,Sinai Ar. 159,collection,sinai-all-manuscripts-htr,563,15048,553,10
+119,Sinai Ar. 160,collection,sinai-all-manuscripts-htr,485,12433,475,10
+120,Sinai Ar. 161,collection,sinai-all-manuscripts-htr,563,0,0,563
+121,Sinai Ar. 162,collection,sinai-all-manuscripts-htr,592,13472,584,8
+122,Sinai Ar. 163,collection,sinai-all-manuscripts-htr,282,4905,273,9
+123,Sinai Ar. 164,collection,sinai-all-manuscripts-htr,722,21172,712,10
+124,Sinai Ar. 165,collection,sinai-all-manuscripts-htr,562,8586,553,9
+125,Sinai Ar. 166,collection,sinai-all-manuscripts-htr,546,13791,537,9
+126,Sinai Ar. 167,collection,sinai-all-manuscripts-htr,276,6093,269,7
+127,Sinai Ar. 168,collection,sinai-all-manuscripts-htr,1022,17073,1009,13
+128,Sinai Ar. 170,collection,sinai-all-manuscripts-htr,426,9949,418,8
+129,Sinai Ar. 171,collection,sinai-all-manuscripts-htr,754,12334,747,7
+130,Sinai Ar. 172,collection,sinai-all-manuscripts-htr,558,11635,546,12
+131,Sinai Ar. 173,collection,sinai-all-manuscripts-htr,563,11274,553,10
+132,Sinai Ar. 174,collection,sinai-all-manuscripts-htr,408,7839,396,12
+133,Sinai Ar. 175,collection,sinai-all-manuscripts-htr,373,8579,365,8
+134,Sinai Ar. 176,collection,sinai-all-manuscripts-htr,594,11108,584,10
+135,Sinai Ar. 177,collection,sinai-all-manuscripts-htr,620,9816,612,8
+136,Sinai Ar. 178,collection,sinai-all-manuscripts-htr,448,8340,437,11
+137,Sinai Ar. 179,collection,sinai-all-manuscripts-htr,259,5808,259,0
+138,Sinai Ar. 180,collection,sinai-all-manuscripts-htr,282,4699,275,7
+139,Sinai Ar. 181,collection,sinai-all-manuscripts-htr,295,6700,288,7
+140,Sinai Ar. 184,collection,sinai-all-manuscripts-htr,339,5225,331,8
+141,Sinai Ar. 185,collection,sinai-all-manuscripts-htr,380,8619,379,1
+142,Sinai Ar. 186,collection,sinai-all-manuscripts-htr,172,2647,164,8
+143,Sinai Ar. 188,collection,sinai-all-manuscripts-htr,436,7264,428,8
+144,Sinai Ar. 190,collection,sinai-all-manuscripts-htr,458,7163,448,10
+145,Sinai Ar. 191,collection,sinai-all-manuscripts-htr,225,3455,220,5
+146,Sinai Ar. 192,collection,sinai-all-manuscripts-htr,194,2681,189,5
+147,Sinai Ar. 193,collection,sinai-all-manuscripts-htr,457,8385,449,8
+148,Sinai Ar. 194,collection,sinai-all-manuscripts-htr,348,5675,337,11
+149,Sinai Ar. 195,collection,sinai-all-manuscripts-htr,288,6362,280,8
+150,Sinai Ar. 196,collection,sinai-all-manuscripts-htr,217,4707,208,9
+151,Sinai Ar. 197,collection,sinai-all-manuscripts-htr,572,10776,563,9
+152,Sinai Ar. 198,collection,sinai-all-manuscripts-htr,446,6989,435,11
+153,Sinai Ar. 199,collection,sinai-all-manuscripts-htr,310,7654,301,9
+154,Sinai Ar. 200,collection,sinai-all-manuscripts-htr,356,7134,348,8
+155,Sinai Ar. 202,collection,sinai-all-manuscripts-htr,317,6604,308,9
+156,Sinai Ar. 205,collection,sinai-all-manuscripts-htr,132,2561,125,7
+157,Sinai Ar. 206,collection,sinai-all-manuscripts-htr,319,5330,311,8
+158,Sinai Ar. 207,collection,sinai-all-manuscripts-htr,369,6305,358,11
+159,Sinai Ar. 208,collection,sinai-all-manuscripts-htr,669,13979,659,10
+160,Sinai Ar. 211,collection,sinai-all-manuscripts-htr,204,3110,194,10
+161,Sinai Ar. 212,collection,sinai-all-manuscripts-htr,242,4328,231,11
+162,Sinai Ar. 213,collection,sinai-all-manuscripts-htr,218,3545,210,8
+163,Sinai Ar. 214,collection,sinai-all-manuscripts-htr,264,5148,254,10
+164,Sinai Ar. 217,collection,sinai-all-manuscripts-htr,289,4322,282,7
+165,Sinai Ar. 218,collection,sinai-all-manuscripts-htr,116,1913,106,10
+166,Sinai Ar. 219,collection,sinai-all-manuscripts-htr,274,4874,265,9
+167,Sinai Ar. 220,collection,sinai-all-manuscripts-htr,440,7211,430,10
+168,Sinai Ar. 221,collection,sinai-all-manuscripts-htr,382,6788,371,11
+169,Sinai Ar. 222,collection,sinai-all-manuscripts-htr,221,3666,213,8
+170,Sinai Ar. 223,collection,sinai-all-manuscripts-htr,289,5203,272,17
+171,Sinai Ar. 224,collection,sinai-all-manuscripts-htr,96,1303,82,14
+172,Sinai Ar. 226,collection,sinai-all-manuscripts-htr,488,9076,479,9
+173,Sinai Ar. 227,collection,sinai-all-manuscripts-htr,469,8884,455,14
+174,Sinai Ar. 228,collection,sinai-all-manuscripts-htr,426,7764,413,13
+175,Sinai Ar. 229,collection,sinai-all-manuscripts-htr,295,0,0,295
+176,Sinai Ar. 230,collection,sinai-all-manuscripts-htr,202,2864,186,16
+177,Sinai Ar. 231,collection,sinai-all-manuscripts-htr,207,3787,205,2
+178,Sinai Ar. 233,collection,sinai-all-manuscripts-htr,240,4491,229,11
+179,Sinai Ar. 234,collection,sinai-all-manuscripts-htr,156,3222,145,11
+180,Sinai Ar. 235,collection,sinai-all-manuscripts-htr,434,7403,422,12
+181,Sinai Ar. 236,collection,sinai-all-manuscripts-htr,448,5992,434,14
+182,Sinai Ar. 237,collection,sinai-all-manuscripts-htr,817,23566,808,9
+183,Sinai Ar. 238,collection,sinai-all-manuscripts-htr,752,14779,743,9
+184,Sinai Ar. 239,collection,sinai-all-manuscripts-htr,181,6488,175,6
+185,Sinai Ar. 240,collection,sinai-all-manuscripts-htr,408,6803,401,7
+186,Sinai Ar. 241,collection,sinai-all-manuscripts-htr,282,4442,271,11
+187,Sinai Ar. 243,collection,sinai-all-manuscripts-htr,470,8226,463,7
+188,Sinai Ar. 244,collection,sinai-all-manuscripts-htr,699,13029,690,9
+189,Sinai Ar. 246,collection,sinai-all-manuscripts-htr,146,2350,139,7
+190,Sinai Ar. 247,collection,sinai-all-manuscripts-htr,526,8653,516,10
+191,Sinai Ar. 248,collection,sinai-all-manuscripts-htr,404,6479,397,7
+192,Sinai Ar. 249,collection,sinai-all-manuscripts-htr,38,434,28,10
+194,Sinai Ar. 250,collection,sinai-all-manuscripts-htr,632,12402,625,7
+195,Sinai Ar. 251,collection,sinai-all-manuscripts-htr,218,5364,209,9
+196,Sinai Ar. 252,collection,sinai-all-manuscripts-htr,354,8167,339,15
+197,Sinai Ar. 253,collection,sinai-all-manuscripts-htr,307,5576,298,9
+198,Sinai Ar. 254,collection,sinai-all-manuscripts-htr,102,2099,94,8
+199,Sinai Ar. 255,collection,sinai-all-manuscripts-htr,368,8667,360,8
+200,Sinai Ar. 256,collection,sinai-all-manuscripts-htr,312,5632,305,7
+201,Sinai Ar. 257,collection,sinai-all-manuscripts-htr,304,5830,298,6
+202,Sinai Ar. 258,collection,sinai-all-manuscripts-htr,524,13551,518,6
+203,Sinai Ar. 259,collection,sinai-all-manuscripts-htr,248,4763,239,9
+204,Sinai Ar. 260,collection,sinai-all-manuscripts-htr,96,1893,89,7
+205,Sinai Ar. 261,collection,sinai-all-manuscripts-htr,416,7935,408,8
+206,Sinai Ar. 262,collection,sinai-all-manuscripts-htr,428,8236,416,12
+208,Sinai Ar. 264,collection,sinai-all-manuscripts-htr,426,8349,421,5
+209,Sinai Ar. 265,collection,sinai-all-manuscripts-htr,331,6485,322,9
+210,Sinai Ar. 266,collection,sinai-all-manuscripts-htr,214,3857,204,10
+211,Sinai Ar. 267,collection,sinai-all-manuscripts-htr,712,14346,703,9
+212,Sinai Ar. 268,collection,sinai-all-manuscripts-htr,650,11217,638,12
+213,Sinai Ar. 270,collection,sinai-all-manuscripts-htr,936,16588,927,9
+214,Sinai Ar. 271,collection,sinai-all-manuscripts-htr,462,10329,453,9
+215,Sinai Ar. 272,collection,sinai-all-manuscripts-htr,137,2604,124,13
+216,Sinai Ar. 273,collection,sinai-all-manuscripts-htr,1023,23593,1015,8
+217,Sinai Ar. 279,collection,sinai-all-manuscripts-htr,231,7535,224,7
+218,Sinai Ar. 031,collection,sinai-all-manuscripts-htr,196,7618,188,8
+219,Sinai Ar. 032,collection,sinai-all-manuscripts-htr,287,8597,280,7
+220,Sinai Ar. 033,collection,sinai-all-manuscripts-htr,311,6357,304,7
+221,Sinai Ar. 034,collection,sinai-all-manuscripts-htr,394,6725,386,8
+222,Sinai Ar. 035,collection,sinai-all-manuscripts-htr,375,8589,365,10
+223,Sinai Ar. 036,collection,sinai-all-manuscripts-htr,312,5885,305,7
+224,Sinai Ar. 037,collection,sinai-all-manuscripts-htr,264,6026,256,8
+225,Sinai Ar. 041,collection,sinai-all-manuscripts-htr,412,8238,411,1
+226,Sinai Ar. 042,collection,sinai-all-manuscripts-htr,358,6187,349,9
+227,Sinai Ar. 043,collection,sinai-all-manuscripts-htr,354,8190,346,8
+228,Sinai Ar. 044,collection,sinai-all-manuscripts-htr,320,5726,312,8
+229,Sinai Ar. 045,collection,sinai-all-manuscripts-htr,249,5866,240,9
+230,Sinai Ar. 046,collection,sinai-all-manuscripts-htr,443,10470,436,7
+231,Sinai Ar. 048,collection,sinai-all-manuscripts-htr,424,7846,416,8
+232,Sinai Ar. 051,collection,sinai-all-manuscripts-htr,282,4787,273,9
+233,Sinai Ar. 052,collection,sinai-all-manuscripts-htr,494,9034,484,10
+234,Sinai Ar. 053,collection,sinai-all-manuscripts-htr,336,5694,326,10
+235,Sinai Ar. 056,collection,sinai-all-manuscripts-htr,311,6158,304,7
+236,Sinai Ar. 057,collection,sinai-all-manuscripts-htr,378,6752,370,8
+237,Sinai Ar. 058,collection,sinai-all-manuscripts-htr,291,5561,284,7
+238,Sinai Ar. 059,collection,sinai-all-manuscripts-htr,341,7731,334,7
+239,Sinai Ar. 060,collection,sinai-all-manuscripts-htr,176,3529,168,8
+240,Sinai Ar. 061,collection,sinai-all-manuscripts-htr,234,3985,223,11
+241,Sinai Ar. 062,collection,sinai-all-manuscripts-htr,438,8005,430,8
+242,Sinai Ar. 063,collection,sinai-all-manuscripts-htr,690,13024,681,9
+243,Sinai Ar. 065,collection,sinai-all-manuscripts-htr,526,8357,518,8
+244,Sinai Ar. 066,collection,sinai-all-manuscripts-htr,802,14748,795,7
+245,Sinai Ar. 067,collection,sinai-all-manuscripts-htr,445,8604,435,10
+246,Sinai Ar. 068,collection,sinai-all-manuscripts-htr,823,13115,793,30
+247,Sinai Ar. 069,collection,sinai-all-manuscripts-htr,328,7346,319,9
+248,Sinai Ar. 070,collection,sinai-all-manuscripts-htr,236,5409,227,9
+249,Sinai Ar. 071,collection,sinai-all-manuscripts-htr,104,1870,98,6
+250,Sinai Ar. 072,collection,sinai-all-manuscripts-htr,248,6545,239,9
+251,Sinai Ar. 073,collection,sinai-all-manuscripts-htr,204,4176,196,8
+252,Sinai Ar. 074,collection,sinai-all-manuscripts-htr,520,11631,510,10
+254,Sinai Ar. 077,collection,sinai-all-manuscripts-htr,467,7164,458,9
+255,Sinai Ar. 078,collection,sinai-all-manuscripts-htr,595,10389,586,9
+256,Sinai Ar. 079,collection,sinai-all-manuscripts-htr,599,11556,589,10
+257,Sinai Ar. 080,collection,sinai-all-manuscripts-htr,337,7816,327,10
+258,Sinai Ar. 081,collection,sinai-all-manuscripts-htr,328,6187,312,16
+259,Sinai Ar. 082,collection,sinai-all-manuscripts-htr,443,7887,428,15
+260,Sinai Ar. 075,collection,sinai-all-manuscripts-htr,458,13273,449,9
+261,Sinai Ar. 083,collection,sinai-all-manuscripts-htr,591,10088,582,9
+262,Sinai Ar. 084,collection,sinai-all-manuscripts-htr,490,9708,479,11
+263,Sinai Ar. 085,collection,sinai-all-manuscripts-htr,485,6737,476,9
+264,Sinai Ar. 086,collection,sinai-all-manuscripts-htr,396,8208,388,8
+265,Sinai Ar. 087,collection,sinai-all-manuscripts-htr,378,7151,362,16
+266,Sinai Ar. 088,collection,sinai-all-manuscripts-htr,624,10576,611,13
+267,Sinai Ar. 089,collection,sinai-all-manuscripts-htr,400,8374,392,8
+268,Sinai Ar. 90,collection,sinai-all-manuscripts-htr,649,10470,637,12
+269,Sinai Ar. 091,collection,sinai-all-manuscripts-htr,538,10299,528,10
+270,Sinai Ar. 092,collection,sinai-all-manuscripts-htr,229,4188,223,6
+271,Sinai Ar. 093,collection,sinai-all-manuscripts-htr,474,8635,462,12
+272,Sinai Ar. 094,collection,sinai-all-manuscripts-htr,588,10558,576,12
+273,Sinai Ar. 095,collection,sinai-all-manuscripts-htr,696,14554,676,20
+274,Sinai Ar. 096,collection,sinai-all-manuscripts-htr,718,16444,708,10
+275,Sinai Ar. 099,collection,sinai-all-manuscripts-htr,432,8638,418,14
+277,Sinai Ar. 003,collection,sinai-all-manuscripts-htr,756,17626,745,11
+278,Sinai Ar. 004,collection,sinai-all-manuscripts-htr,569,14396,559,10
+279,Sinai Ar. 005,collection,sinai-all-manuscripts-htr,622,11304,612,10
+280,Sinai Ar. 006,collection,sinai-all-manuscripts-htr,326,5713,320,6
+281,Sinai Ar. 007,collection,sinai-all-manuscripts-htr,164,3740,156,8
+282,Sinai Ar. 009,collection,sinai-all-manuscripts-htr,704,14208,695,9
+283,Sinai Ar. 281,collection,sinai-all-manuscripts-htr,785,16791,775,10
+284,Sinai Ar. 282,collection,sinai-all-manuscripts-htr,430,11822,429,1
+285,Sinai Ar. 283,collection,sinai-all-manuscripts-htr,524,11839,513,11
+286,Sinai Ar. 284,collection,sinai-all-manuscripts-htr,572,12721,563,9
+287,Sinai Ar. 285,collection,sinai-all-manuscripts-htr,678,13299,670,8
+288,Sinai Ar. 287,collection,sinai-all-manuscripts-htr,394,7208,388,6
+289,Sinai Ar. 288,collection,sinai-all-manuscripts-htr,318,6105,307,11
+290,Sinai Ar. 289,collection,sinai-all-manuscripts-htr,1047,20501,1038,9
+291,Sinai Ar. 290,collection,sinai-all-manuscripts-htr,428,7370,416,12
+292,Sinai Ar. 292,collection,sinai-all-manuscripts-htr,763,15867,753,10
+293,Sinai Ar. 293,collection,sinai-all-manuscripts-htr,592,13275,586,6
+294,Sinai Ar. 294,collection,sinai-all-manuscripts-htr,960,22232,954,6
+295,Sinai Ar. 295,collection,sinai-all-manuscripts-htr,204,5050,198,6
+296,Sinai Ar. 297,collection,sinai-all-manuscripts-htr,394,6888,387,7
+297,Sinai Ar. 298,collection,sinai-all-manuscripts-htr,458,8281,447,11
+298,Sinai Ar. 300,collection,sinai-all-manuscripts-htr,333,5660,323,10
+299,Sinai Ar. 301,collection,sinai-all-manuscripts-htr,507,11830,499,8
+301,Sinai Ar. 302,collection,sinai-all-manuscripts-htr,458,10271,449,9
+302,Sinai Ar. 303,collection,sinai-all-manuscripts-htr,672,9979,662,10
+303,Sinai Ar. 304,collection,sinai-all-manuscripts-htr,651,16971,644,7
+304,Sinai Ar. 305,collection,sinai-all-manuscripts-htr,434,8764,426,8
+305,Sinai Ar. 306,collection,sinai-all-manuscripts-htr,752,14396,748,4
+306,Sinai Ar. 307,collection,sinai-all-manuscripts-htr,600,9128,593,7
+307,Sinai Ar. 308,collection,sinai-all-manuscripts-htr,862,18236,852,10
+308,Sinai Ar. 309,collection,sinai-all-manuscripts-htr,485,10250,475,10
+309,Sinai Ar. 310,collection,sinai-all-manuscripts-htr,197,3703,192,5
+310,Sinai Ar. 311,collection,sinai-all-manuscripts-htr,634,12938,627,7
+311,Sinai Ar. 312,collection,sinai-all-manuscripts-htr,104,4235,96,8
+312,Sinai Ar. 314,collection,sinai-all-manuscripts-htr,870,19306,864,6
+313,Sinai Ar. 315,collection,sinai-all-manuscripts-htr,490,13451,483,7
+314,Sinai Ar. 316,collection,sinai-all-manuscripts-htr,546,12409,537,9
+315,Sinai Ar. 317,collection,sinai-all-manuscripts-htr,952,18689,947,5
+316,Sinai Ar. 318,collection,sinai-all-manuscripts-htr,840,12776,830,10
+317,Sinai Ar. 319,collection,sinai-all-manuscripts-htr,724,11636,718,6
+318,Sinai Ar. 320,collection,sinai-all-manuscripts-htr,444,9419,434,10
+319,Sinai Ar. 321,collection,sinai-all-manuscripts-htr,629,10821,622,7
+320,Sinai Ar. 322,collection,sinai-all-manuscripts-htr,466,10609,457,9
+321,Sinai Ar. 323,collection,sinai-all-manuscripts-htr,638,10351,628,10
+322,Sinai Ar. 324,collection,sinai-all-manuscripts-htr,433,9553,428,5
+323,Sinai Ar. 325,collection,sinai-all-manuscripts-htr,560,12039,550,10
+324,Sinai Ar. 326,collection,sinai-all-manuscripts-htr,440,5426,432,8
+325,Sinai Ar. 327,collection,sinai-all-manuscripts-htr,372,6631,359,13
+326,Sinai Ar. 328,collection,sinai-all-manuscripts-htr,493,8848,476,17
+327,Sinai Ar. 329,collection,sinai-all-manuscripts-htr,530,13091,521,9
+328,Sinai Ar. 330,collection,sinai-all-manuscripts-htr,775,17606,767,8
+329,Sinai Ar. 331,collection,sinai-all-manuscripts-htr,430,8659,422,8
+330,Sinai Ar. 332,collection,sinai-all-manuscripts-htr,794,14074,786,8
+331,Sinai Ar. 333,collection,sinai-all-manuscripts-htr,344,7519,338,6
+332,Sinai Ar. 334,collection,sinai-all-manuscripts-htr,390,8407,386,4
+333,Sinai Ar. 336,collection,sinai-all-manuscripts-htr,464,9063,453,11
+334,Sinai Ar. 337,collection,sinai-all-manuscripts-htr,624,10365,614,10
+335,Sinai Ar. 338,collection,sinai-all-manuscripts-htr,334,6887,324,10
+336,Sinai Ar. 339,collection,sinai-all-manuscripts-htr,558,11399,551,7
+337,Sinai Ar. 340,collection,sinai-all-manuscripts-htr,664,11361,658,6
+338,Sinai Ar. 341,collection,sinai-all-manuscripts-htr,574,14803,564,10
+339,Sinai Ar. 342,collection,sinai-all-manuscripts-htr,302,7198,296,6
+340,Sinai Ar. 344,collection,sinai-all-manuscripts-htr,439,8066,430,9
+341,Sinai Ar. 345,collection,sinai-all-manuscripts-htr,520,12330,512,8
+342,Sinai Ar. 346,collection,sinai-all-manuscripts-htr,674,12982,666,8
+343,Sinai Ar. 347,collection,sinai-all-manuscripts-htr,409,9526,402,7
+344,Sinai Ar. 349,collection,sinai-all-manuscripts-htr,619,11452,608,11
+345,Sinai Ar. 350,collection,sinai-all-manuscripts-htr,548,9998,538,10
+346,Sinai Ar. 351,collection,sinai-all-manuscripts-htr,766,13292,739,27
+347,Sinai Ar. 352,collection,sinai-all-manuscripts-htr,686,13981,676,10
+348,Sinai Ar. 353,collection,sinai-all-manuscripts-htr,839,15356,828,11
+349,Sinai Ar. 354,collection,sinai-all-manuscripts-htr,387,7932,379,8
+350,Sinai Ar. 355,collection,sinai-all-manuscripts-htr,679,10026,669,10
+351,Sinai Ar. 356,collection,sinai-all-manuscripts-htr,439,11960,434,5
+352,Sinai Ar. 358,collection,sinai-all-manuscripts-htr,571,10152,564,7
+353,Sinai Ar. 359,collection,sinai-all-manuscripts-htr,498,9576,492,6
+354,Sinai Ar. 360,collection,sinai-all-manuscripts-htr,514,10292,506,8
+355,Sinai Ar. 361,collection,sinai-all-manuscripts-htr,605,10206,598,7
+356,Sinai Ar. 362,collection,sinai-all-manuscripts-htr,608,9447,598,10
+357,Sinai Ar. 363,collection,sinai-all-manuscripts-htr,510,10127,505,5
+358,Sinai Ar. 365,collection,sinai-all-manuscripts-htr,454,8584,445,9
+359,Sinai Ar. 366,collection,sinai-all-manuscripts-htr,538,10474,532,6
+360,Sinai Ar. 367,collection,sinai-all-manuscripts-htr,356,6452,350,6
+361,Sinai Ar. 368,collection,sinai-all-manuscripts-htr,511,0,0,511
+362,Sinai Ar. 370,collection,sinai-all-manuscripts-htr,411,0,0,411
+363,Sinai Ar. 371,collection,sinai-all-manuscripts-htr,250,5067,248,2
+364,Sinai Ar. 373,collection,sinai-all-manuscripts-htr,477,0,0,477
+365,Sinai Ar. 374,collection,sinai-all-manuscripts-htr,276,0,0,276
+366,Sinai Ar. 375,collection,sinai-all-manuscripts-htr,456,15215,448,8
+367,Sinai Ar. 376,collection,sinai-all-manuscripts-htr,524,10718,511,13
+368,Sinai Ar. 377,collection,sinai-all-manuscripts-htr,499,11613,489,10
+369,Sinai Ar. 378,collection,sinai-all-manuscripts-htr,754,17688,741,13
+370,Sinai Ar. 379,collection,sinai-all-manuscripts-htr,452,8253,440,12
+371,Sinai Ar. 380,collection,sinai-all-manuscripts-htr,672,12558,660,12
+372,Sinai Ar. 381,collection,sinai-all-manuscripts-htr,532,11487,525,7
+373,Sinai Ar. 382,collection,sinai-all-manuscripts-htr,460,9030,450,10
+374,SInai Ar. 383,collection,sinai-all-manuscripts-htr,219,4009,209,10
+375,Sinai Ar. 384,collection,sinai-all-manuscripts-htr,430,9768,420,10
+376,Sinai Ar. 385,collection,sinai-all-manuscripts-htr,916,19190,910,6
+377,Sinai Ar. 387,collection,sinai-all-manuscripts-htr,880,23590,874,6
+378,Sinai Ar. 388,collection,sinai-all-manuscripts-htr,402,6342,392,10
+379,Sinai Ar. 389,collection,sinai-all-manuscripts-htr,238,4464,233,5
+380,Sinai Ar. 390,collection,sinai-all-manuscripts-htr,968,21453,960,8
+381,Sinai Ar. 391,collection,sinai-all-manuscripts-htr,628,14546,617,11
+382,Sinai Ar. 392,collection,sinai-all-manuscripts-htr,619,12739,610,9
+383,Sinai Ar. 393,collection,sinai-all-manuscripts-htr,443,11964,434,9
+384,Sinai Ar. 395,collection,sinai-all-manuscripts-htr,436,9615,428,8
+385,Sinai Ar. 396,collection,sinai-all-manuscripts-htr,428,8971,415,13
+386,Sinai Ar. 397,collection,sinai-all-manuscripts-htr,550,12409,540,10
+387,Sinai Ar. 398,collection,sinai-all-manuscripts-htr,630,14629,620,10
+388,Sinai Ar. 400,collection,sinai-all-manuscripts-htr,442,10463,432,10
+389,Sinai Ar. 399,collection,sinai-all-manuscripts-htr,310,5984,304,6
+390,Sinai Ar. 402,collection,sinai-all-manuscripts-htr,264,5773,258,6
+391,Sinai Ar. 401,collection,sinai-all-manuscripts-htr,556,12449,548,8
+392,Sinai Ar. 403,collection,sinai-all-manuscripts-htr,632,15576,623,9
+393,Sinai Ar. 405,collection,sinai-all-manuscripts-htr,486,11044,474,12
+394,Sinai Ar. 406,collection,sinai-all-manuscripts-htr,508,13020,500,8
+395,Sinai Ar. 407,collection,sinai-all-manuscripts-htr,518,11301,508,10
+396,Sinai Ar. 408,collection,sinai-all-manuscripts-htr,340,7296,331,9
+397,Sinai Ar. 409,collection,sinai-all-manuscripts-htr,418,8866,406,12
+398,Sinai Ar. 410A,collection,sinai-all-manuscripts-htr,292,6930,286,6
+399,Sinai Ar. 410B,collection,sinai-all-manuscripts-htr,340,7892,331,9
+400,Sinai Ar. 411,collection,sinai-all-manuscripts-htr,428,8950,418,10
+401,Sinai Ar. 412,collection,sinai-all-manuscripts-htr,408,9252,399,9
+402,Sinai Ar. 413,collection,sinai-all-manuscripts-htr,376,9433,368,8
+403,Sinai Ar. 414,collection,sinai-all-manuscripts-htr,342,10027,336,6
+404,Sinai Ar. 415,collection,sinai-all-manuscripts-htr,306,5571,298,8
+405,Sinai Ar. 416,collection,sinai-all-manuscripts-htr,423,8191,416,7
+406,Sinai Ar. 417,collection,sinai-all-manuscripts-htr,648,15399,640,8
+407,Sinai Ar. 418,collection,sinai-all-manuscripts-htr,510,7229,346,164
+408,Sinai Ar. 419,collection,sinai-all-manuscripts-htr,636,14857,628,8
+409,Sinai Ar. 420,collection,sinai-all-manuscripts-htr,399,8999,391,8
+410,Sinai Ar. 421,collection,sinai-all-manuscripts-htr,722,16829,712,10
+411,Sinai Ar. 422,collection,sinai-all-manuscripts-htr,724,17063,719,5
+412,Sinai Ar. 423,collection,sinai-all-manuscripts-htr,1252,29575,1244,8
+413,Sinai Ar. 424,collection,sinai-all-manuscripts-htr,200,2783,193,7
+414,Sinai Ar. 425,collection,sinai-all-manuscripts-htr,108,1971,99,9
+415,Sinai Ar. 426,collection,sinai-all-manuscripts-htr,142,3090,134,8
+416,Sinai Ar. 428,collection,sinai-all-manuscripts-htr,702,14018,695,7
+417,Sinai Ar. 431,collection,sinai-all-manuscripts-htr,659,15554,650,9
+418,Sinai Ar. 434,collection,sinai-all-manuscripts-htr,514,10025,506,8
+419,Sinai Ar. 435,collection,sinai-all-manuscripts-htr,516,11394,508,8
+420,Sinai Ar. 437,collection,sinai-all-manuscripts-htr,528,9453,520,8
+421,Sinai Ar. 438,collection,sinai-all-manuscripts-htr,905,18917,898,7
+422,Sinai Ar. 439,collection,sinai-all-manuscripts-htr,720,14832,714,6
+423,Sinai Ar. 440,collection,sinai-all-manuscripts-htr,664,13014,658,6
+424,Sinai Ar. 441,collection,sinai-all-manuscripts-htr,658,17353,651,7
+425,Sinai Ar. 442,collection,sinai-all-manuscripts-htr,644,11241,631,13
+426,Sinai Ar. 443,collection,sinai-all-manuscripts-htr,632,10570,624,8
+427,Sinai Ar. 444,collection,sinai-all-manuscripts-htr,932,16716,923,9
+428,Sinai Ar. 447,collection,sinai-all-manuscripts-htr,496,10363,485,11
+429,Sinai Ar. 446,collection,sinai-all-manuscripts-htr,464,8471,457,7
+431,Sinai Ar. 449,collection,sinai-all-manuscripts-htr,234,4603,224,10
+432,Sinai Ar. 450,collection,sinai-all-manuscripts-htr,292,5709,281,11
+433,Sinai Ar. 451,collection,sinai-all-manuscripts-htr,242,4232,234,8
+434,Sinai Ar. 452,collection,sinai-all-manuscripts-htr,489,12137,473,16
+435,Sinai Ar. 453,collection,sinai-all-manuscripts-htr,281,5209,266,15
+436,Sinai Ar. 454,collection,sinai-all-manuscripts-htr,144,3118,136,8
+437,Sinai Ar. 455,collection,sinai-all-manuscripts-htr,812,16634,802,10
+438,Sinai Ar. 456,collection,sinai-all-manuscripts-htr,360,9054,354,6
+439,Sinai Ar. 457,collection,sinai-all-manuscripts-htr,299,7361,289,10
+440,Sinai Ar. 460,collection,sinai-all-manuscripts-htr,214,4533,208,6
+441,Sinai Ar. 461,collection,sinai-all-manuscripts-htr,239,5795,234,5
+442,Sinai Ar. 466,collection,sinai-all-manuscripts-htr,432,7199,423,9
+443,Sinai Ar. 467,collection,sinai-all-manuscripts-htr,512,8738,504,8
+444,Sinai Ar. 469,collection,sinai-all-manuscripts-htr,242,7492,236,6
+445,Sinai Ar. 471,collection,sinai-all-manuscripts-htr,394,6181,386,8
+446,Sinai Ar. 472,collection,sinai-all-manuscripts-htr,356,8387,346,10
+447,Sinai Ar. 473,collection,sinai-all-manuscripts-htr,190,3243,180,10
+448,Sinai Ar. 474,collection,sinai-all-manuscripts-htr,668,12733,662,6
+449,Sinai Ar. 475,collection,sinai-all-manuscripts-htr,553,10531,545,8
+450,Sinai Ar. 476,collection,sinai-all-manuscripts-htr,408,9404,401,7
+451,Sinai Ar. 477,collection,sinai-all-manuscripts-htr,366,8726,360,6
+452,Sinai Ar. 478,collection,sinai-all-manuscripts-htr,492,9820,486,6
+453,Sinai Ar. 479,collection,sinai-all-manuscripts-htr,247,9316,228,19
+454,Sinai Ar. 481,collection,sinai-all-manuscripts-htr,687,16617,678,9
+455,Sinai Ar. 482,collection,sinai-all-manuscripts-htr,611,14036,603,8
+456,Sinai Ar. 483,collection,sinai-all-manuscripts-htr,563,14669,555,8
+457,Sinai Ar. 484,collection,sinai-all-manuscripts-htr,311,7924,304,7
+458,Sinai Ar. 485,collection,sinai-all-manuscripts-htr,446,10751,439,7
+459,Sinai Ar. 486,collection,sinai-all-manuscripts-htr,332,5932,324,8
+460,Sinai Ar. 487,collection,sinai-all-manuscripts-htr,230,4164,223,7
+461,Sinai Ar. 488,collection,sinai-all-manuscripts-htr,118,1742,109,9
+462,Sinai Ar. 489,collection,sinai-all-manuscripts-htr,164,2644,155,9
+463,Sinai Ar. 490,collection,sinai-all-manuscripts-htr,991,21253,983,8
+464,Sinai Ar. 491,collection,sinai-all-manuscripts-htr,696,12551,688,8
+465,Sinai Ar. 492,collection,sinai-all-manuscripts-htr,567,12772,556,11
+466,Sinai Ar. 493,collection,sinai-all-manuscripts-htr,400,7430,389,11
+467,Sinai Ar. 494,collection,sinai-all-manuscripts-htr,834,15863,825,9
+468,Sinai Ar. 495,collection,sinai-all-manuscripts-htr,725,16987,716,9
+469,Sinai Ar. 496,collection,sinai-all-manuscripts-htr,350,7202,343,7
+470,Sinai Ar. 497,collection,sinai-all-manuscripts-htr,380,6293,369,11
+471,Sinai Ar. 499,collection,sinai-all-manuscripts-htr,416,6935,410,6
+472,Sinai Ar. 500,collection,sinai-all-manuscripts-htr,590,9651,583,7
+473,Sinai Ar. 501,collection,sinai-all-manuscripts-htr,147,2440,135,12
+474,Sinai Ar. 503,collection,sinai-all-manuscripts-htr,176,3006,161,15
+475,Sinai Ar. 505,collection,sinai-all-manuscripts-htr,694,14542,686,8
+476,Sinai Ar. 506,collection,sinai-all-manuscripts-htr,364,7223,356,8
+477,Sinai Ar. 507,collection,sinai-all-manuscripts-htr,354,6658,349,5
+478,Sinai Ar. 508,collection,sinai-all-manuscripts-htr,322,8126,315,7
+479,Sinai Ar. 509,collection,sinai-all-manuscripts-htr,582,11824,576,6
+480,Sinai Ar. 510,collection,sinai-all-manuscripts-htr,420,8968,412,8
+481,Sinai Ar. 512,collection,sinai-all-manuscripts-htr,473,6869,466,7
+482,Sinai Ar. 513,collection,sinai-all-manuscripts-htr,785,19696,778,7
+483,Sinai Ar. 516,collection,sinai-all-manuscripts-htr,197,3469,189,8
+484,Sinai Ar. 520,collection,sinai-all-manuscripts-htr,566,13204,559,7
+485,Sinai Ar. 521,collection,sinai-all-manuscripts-htr,316,7545,306,10
+486,Sinai Ar. 522,collection,sinai-all-manuscripts-htr,310,5176,303,7
+487,Sinai Ar. 523,collection,sinai-all-manuscripts-htr,292,5428,284,8
+488,Sinai Ar. 526,collection,sinai-all-manuscripts-htr,280,7447,272,8
+489,Sinai Ar. 528,collection,sinai-all-manuscripts-htr,672,10685,663,9
+490,Sinai Ar. 529,collection,sinai-all-manuscripts-htr,664,10546,652,12
+491,Sinai Ar. 530,collection,sinai-all-manuscripts-htr,854,14832,845,9
+492,Sinai Ar. 531,collection,sinai-all-manuscripts-htr,714,13194,701,13
+493,Sinai Ar. 532,collection,sinai-all-manuscripts-htr,422,6543,414,8
+494,Sinai Ar. 533,collection,sinai-all-manuscripts-htr,413,7063,403,10
+495,Sinai Ar. 534,collection,sinai-all-manuscripts-htr,710,15016,702,8
+496,Sinai Ar. 535,collection,sinai-all-manuscripts-htr,717,14026,710,7
+497,Sinai Ar. 536,collection,sinai-all-manuscripts-htr,818,12577,809,9
+498,Sinai Ar. 537,collection,sinai-all-manuscripts-htr,424,7653,418,6
+499,Sinai Ar. 538,collection,sinai-all-manuscripts-htr,762,19920,755,7
+500,Sinai Ar. 540,collection,sinai-all-manuscripts-htr,548,9225,541,7
+501,Sinai Ar. 541,collection,sinai-all-manuscripts-htr,222,4187,213,9
+502,Sinai Ar. 542,collection,sinai-all-manuscripts-htr,897,23519,890,7
+503,Sinai Ar. 546,collection,sinai-all-manuscripts-htr,492,11260,481,11
+504,Sinai Ar. 547,collection,sinai-all-manuscripts-htr,222,4744,213,9
+505,Sinai Ar. 548,collection,sinai-all-manuscripts-htr,400,6591,390,10
+506,Sinai Ar. 549,collection,sinai-all-manuscripts-htr,703,14891,696,7
+507,Sinai Ar. 550,collection,sinai-all-manuscripts-htr,608,14728,600,8
+508,Sinai Ar. 553,collection,sinai-all-manuscripts-htr,314,9610,307,7
+509,Sinai Ar. 554,collection,sinai-all-manuscripts-htr,637,10284,630,7
+510,Sinai Ar. 555,collection,sinai-all-manuscripts-htr,357,7847,348,9
+511,Sinai Ar. 556,collection,sinai-all-manuscripts-htr,377,8420,367,10
+512,Sinai Ar. 557,collection,sinai-all-manuscripts-htr,644,13634,638,6
+513,Sinai Ar. 558,collection,sinai-all-manuscripts-htr,414,7818,405,9
+514,Sinai Ar. 559,collection,sinai-all-manuscripts-htr,548,10662,539,9
+515,Sinai Ar. 560,collection,sinai-all-manuscripts-htr,538,11447,531,7
+516,Sinai Ar. 561,collection,sinai-all-manuscripts-htr,1088,20859,1079,9
+517,Sinai Ar. 562,collection,sinai-all-manuscripts-htr,263,6544,257,6
+518,Sinai Ar. 563,collection,sinai-all-manuscripts-htr,616,12389,608,8
+519,Sinai Ar. 564,collection,sinai-all-manuscripts-htr,751,13654,742,9
+520,Sinai Ar. 565,collection,sinai-all-manuscripts-htr,968,15317,952,16
+521,Sinai Ar. 566,collection,sinai-all-manuscripts-htr,405,10219,375,30
+522,Sinai Ar. 567,collection,sinai-all-manuscripts-htr,281,10062,275,6
+523,Sinai Ar. 568,collection,sinai-all-manuscripts-htr,506,6674,491,15
+524,Sinai Ar. 569,collection,sinai-all-manuscripts-htr,926,26750,920,6
+525,Sinai Ar. 570,collection,sinai-all-manuscripts-htr,544,14780,533,11
+526,Sinai Ar. 571,collection,sinai-all-manuscripts-htr,453,10185,446,7
+527,Sinai Ar. 572,collection,sinai-all-manuscripts-htr,297,7326,284,13
+528,Sinai Ar. 578,collection,sinai-all-manuscripts-htr,128,2698,119,9
+529,Sinai Ar. 579,collection,sinai-all-manuscripts-htr,376,10524,368,8
+530,Sinai Ar. 580,collection,sinai-all-manuscripts-htr,430,7214,416,14
+531,Sinai Ar. 581,collection,sinai-all-manuscripts-htr,419,9076,413,6
+532,Sinai Ar. 582,collection,sinai-all-manuscripts-htr,336,7320,328,8
+533,Sinai Ar. 585,collection,sinai-all-manuscripts-htr,320,7964,310,10
+534,Sinai Ar. 586,collection,sinai-all-manuscripts-htr,314,4105,304,10
+535,Sinai Ar. 587,collection,sinai-all-manuscripts-htr,57,904,47,10
+536,Sinai Ar. 589,collection,sinai-all-manuscripts-htr,150,3373,146,4
+537,Sinai Ar. 590,collection,sinai-all-manuscripts-htr,335,7510,329,6
+538,Sinai Ar. 592,collection,sinai-all-manuscripts-htr,321,6862,311,10
+539,Sinai Ar. 593,collection,sinai-all-manuscripts-htr,322,6703,316,6
+540,Sinai Ar. 594,collection,sinai-all-manuscripts-htr,306,6107,300,6
+541,Sinai Ar. 595,collection,sinai-all-manuscripts-htr,440,8272,434,6
+542,Sinai Ar. 596,collection,sinai-all-manuscripts-htr,230,4396,224,6
+543,Sinai Ar. 597,collection,sinai-all-manuscripts-htr,292,5573,283,9
+544,Sinai Ar. 600,collection,sinai-all-manuscripts-htr,644,14758,638,6
+545,Sinai Ar. 601,collection,sinai-all-manuscripts-htr,108,1554,102,6
+546,Sinai Ar. 602,collection,sinai-all-manuscripts-htr,246,9124,238,8
+547,Sinai Ar. 611,collection,sinai-all-manuscripts-htr,206,4087,195,11
+548,Sinai Ar. 619,collection,sinai-all-manuscripts-htr,316,5089,310,6
+549,Sinai Ar. 620,collection,sinai-all-manuscripts-htr,320,6577,312,8
+550,Sinai Ar. 621,collection,sinai-all-manuscripts-htr,304,4528,296,8
+551,Sinai Ar. 623,collection,sinai-all-manuscripts-htr,256,3961,250,6
+552,Sinai Ar. 624,collection,sinai-all-manuscripts-htr,57,1200,48,9
+553,Sinai Ar. 625,collection,sinai-all-manuscripts-htr,230,3740,222,8
+554,Sinai Ar. 626,collection,sinai-all-manuscripts-htr,476,10573,465,11
+555,Sinai Ar. 628,collection,sinai-all-manuscripts-htr,294,7303,286,8
+556,Sinai Ar. 673,collection,sinai-all-manuscripts-htr,60,861,54,6
+557,Sinai Ar. 674,collection,sinai-all-manuscripts-htr,615,12922,608,7
+558,Sinai Ar. 675,collection,sinai-all-manuscripts-htr,426,8544,418,8
+559,Sinai Ar. 676,collection,sinai-all-manuscripts-htr,270,4854,263,7
+560,Sinai Ar. 677,collection,sinai-all-manuscripts-htr,178,3217,171,7
+561,Sinai Ar. 678,collection,sinai-all-manuscripts-htr,516,18767,508,8
+562,Sinai Ar. 679,collection,sinai-all-manuscripts-htr,228,4056,220,8
+563,Sinai Ar. 680,collection,sinai-all-manuscripts-htr,763,17156,754,9
+564,Sinai Ar. 681,collection,sinai-all-manuscripts-htr,484,8633,474,10
+565,Sinai Ar. 682,collection,sinai-all-manuscripts-htr,460,9466,452,8
+566,Sinai Ar. 683,collection,sinai-all-manuscripts-htr,406,15665,400,6
+567,Sinai Ar. 684,collection,sinai-all-manuscripts-htr,685,15069,678,7
+568,Sinai Ar. 685,collection,sinai-all-manuscripts-htr,326,13576,318,8
+569,Sinai Ar. 686,collection,sinai-all-manuscripts-htr,302,12408,296,6
+570,Sinai Ar. 687,collection,sinai-all-manuscripts-htr,226,6636,220,6
+571,Sinai Ar. 688,collection,sinai-all-manuscripts-htr,278,5629,270,8
+572,Sinai Ar. 689,collection,sinai-all-manuscripts-htr,237,10896,230,7
+573,Sinai Ar. 690,collection,sinai-all-manuscripts-htr,88,598,49,39
+574,Sinai Ar. 691,collection,sinai-all-manuscripts-htr,122,1716,101,21
+575,Sinai Ar. 694,collection,sinai-all-manuscripts-htr,181,3133,173,8
+576,Sinai Ar. 695,collection,sinai-all-manuscripts-htr,78,691,65,13
+577,Sinai Ar. 696,collection,sinai-all-manuscripts-htr,34,302,23,11
+578,Sinai Ar. 697,collection,sinai-all-manuscripts-htr,269,7115,264,5
+579,Sinai Ar. 699,collection,sinai-all-manuscripts-htr,316,6403,308,8
+580,Sinai Ar. 702,collection,sinai-all-manuscripts-htr,467,8573,458,9
+581,Sinai Ar. 703,collection,sinai-all-manuscripts-htr,335,6863,331,4
+582,Sinai Ar. 704,collection,sinai-all-manuscripts-htr,213,4508,208,5
+583,Sinai Ar. 705,collection,sinai-all-manuscripts-htr,589,9180,582,7
+584,Sinai Ar. 706,collection,sinai-all-manuscripts-htr,291,6775,283,8
+585,Sinai Ar. NF M 5,collection,sinai-all-manuscripts-htr,21,438,16,5
+586,Sinai Ar. NF M 6,collection,sinai-all-manuscripts-htr,224,5719,217,7
+587,Sinai Ar. NF M 7,collection,sinai-all-manuscripts-htr,268,7959,262,6
+588,Sinai Ar. NF M 10,collection,sinai-all-manuscripts-htr,108,1870,102,6
+589,Sinai Ar. NF M 12,collection,sinai-all-manuscripts-htr,362,6857,351,11
+590,Sinai Ar. NF M 15,collection,sinai-all-manuscripts-htr,85,1865,80,5
+591,Sinai Ar. NF M 20,collection,sinai-all-manuscripts-htr,33,663,28,5
+592,Sinai Ar. NF M 22,collection,sinai-all-manuscripts-htr,17,242,12,5
+593,Sinai Ar. NF M 28,collection,sinai-all-manuscripts-htr,37,1425,32,5
+594,Sinai Ar. NF M 30,collection,sinai-all-manuscripts-htr,17,378,12,5
+595,Sinai Ar. NF M 31,collection,sinai-all-manuscripts-htr,15,305,10,5
+596,Sinai Ar. NF M 42,collection,sinai-all-manuscripts-htr,53,1100,48,5
+597,Sinai Ar. NF M 43,collection,sinai-all-manuscripts-htr,17,264,12,5
+598,Sinai Ar. NF M 44,collection,sinai-all-manuscripts-htr,37,582,32,5
+599,Sinai Ar. NF M 45,collection,sinai-all-manuscripts-htr,13,197,8,5
+600,Sinai Ar. NF M 46,collection,sinai-all-manuscripts-htr,19,304,14,5
+601,Sinai Ar. NF M 47,collection,sinai-all-manuscripts-htr,17,232,12,5
+602,Sinai Ar. NF M 48,collection,sinai-all-manuscripts-htr,23,393,18,5
+603,Sinai Ar. NF M 50,collection,sinai-all-manuscripts-htr,49,756,44,5
+604,Sinai Ar. NF M 51,collection,sinai-all-manuscripts-htr,21,275,16,5
+605,Sinai Ar. NF M 52,collection,sinai-all-manuscripts-htr,27,287,22,5
+606,Sinai Ar. NF M 53,collection,sinai-all-manuscripts-htr,21,363,16,5
+607,Sinai Ar. NF M 55,collection,sinai-all-manuscripts-htr,21,323,16,5
+608,Sinai Ar. NF M 62,collection,sinai-all-manuscripts-htr,21,686,16,5
+609,Sinai Ar. NF M 63,collection,sinai-all-manuscripts-htr,25,515,20,5
+610,Sinai Ar. NF M 64,collection,sinai-all-manuscripts-htr,13,176,8,5
+611,Sinai Ar. NF M 65,collection,sinai-all-manuscripts-htr,5,64,4,1
+612,Sinai Ar. NF M 67,collection,sinai-all-manuscripts-htr,13,133,8,5
+613,Sinai Ar. NF M 68,collection,sinai-all-manuscripts-htr,5,145,4,1
+614,Sinai Ar. NF M 70,collection,sinai-all-manuscripts-htr,5,94,3,2
+615,Sinai Ar. NF X 2,collection,sinai-all-manuscripts-htr,176,3441,170,6
+616,Sinai Ar. NF X 4,collection,sinai-all-manuscripts-htr,177,3774,168,9
+617,Sinai Ar. NF X 6,collection,sinai-all-manuscripts-htr,294,6656,286,8
+618,Sinai Ar. NF X 9,collection,sinai-all-manuscripts-htr,108,4032,100,8
+619,Sinai Ar. NF X 12,collection,sinai-all-manuscripts-htr,54,1068,47,7
+620,Sinai Ar. NF X 15,collection,sinai-all-manuscripts-htr,92,2187,86,6
+621,Sinai Ar. NF X 19,collection,sinai-all-manuscripts-htr,122,3125,114,8
+622,Sinai Ar. NF X 20,collection,sinai-all-manuscripts-htr,50,1080,43,7
+623,Sinai Ar. NF X 23,collection,sinai-all-manuscripts-htr,138,3302,130,8
+624,Sinai Ar. NF X 25,collection,sinai-all-manuscripts-htr,262,4387,255,7
+625,Sinai Ar. NF X 28,collection,sinai-all-manuscripts-htr,84,1417,75,9
+626,Sinai Ar. NF X 29,collection,sinai-all-manuscripts-htr,84,1355,74,10
+627,Sinai Ar. NF X 30,collection,sinai-all-manuscripts-htr,188,2975,182,6
+628,Sinai Ar. NF X 31,collection,sinai-all-manuscripts-htr,66,859,60,6
+629,Sinai Ar. NF X 32,collection,sinai-all-manuscripts-htr,166,3352,159,7
+630,Sinai Ar. NF X 33,collection,sinai-all-manuscripts-htr,56,855,50,6
+631,Sinai Ar. NF X 34,collection,sinai-all-manuscripts-htr,72,1345,64,8
+632,Sinai Ar. NF X 37,collection,sinai-all-manuscripts-htr,182,3728,176,6
+633,Sinai Ar. NF X 38,collection,sinai-all-manuscripts-htr,44,663,38,6
+634,Sinai Ar. NF X 39,collection,sinai-all-manuscripts-htr,33,488,27,6
+635,Sinai Ar. NF X 40,collection,sinai-all-manuscripts-htr,26,282,19,7
+636,Sinai Ar. NF X 41,collection,sinai-all-manuscripts-htr,26,300,20,6
+637,Sinai Ar. NF X 42,collection,sinai-all-manuscripts-htr,34,424,28,6
+638,Sinai Ar. NF X 43,collection,sinai-all-manuscripts-htr,152,3369,148,4
+639,Sinai Ar. NF X 50,collection,sinai-all-manuscripts-htr,192,2812,187,5
+640,Sinai Ar. NF X 52,collection,sinai-all-manuscripts-htr,120,1718,114,6
+641,Sinai Ar. NF X 51,collection,sinai-all-manuscripts-htr,104,1502,98,6
+642,Sinai Ar. NF X 54,collection,sinai-all-manuscripts-htr,248,4838,242,6
+643,Sinai Ar. NF X 58,collection,sinai-all-manuscripts-htr,56,1367,50,6
+644,Sinai Ar. NF X 61,collection,sinai-all-manuscripts-htr,316,0,0,316
+645,Sinai Ar. NF X 62,collection,sinai-all-manuscripts-htr,304,0,0,304
+646,Sinai Ar. NF X 63,collection,sinai-all-manuscripts-htr,100,1556,94,6
+647,Sinai Ar. NF X 67,collection,sinai-all-manuscripts-htr,66,1399,62,4
